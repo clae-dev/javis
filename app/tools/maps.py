@@ -7,7 +7,6 @@
 REST API 키 하나로 장소 검색(Local)과 길찾기(Mobility)를 둘 다 쓴다.
 """
 
-import asyncio
 import logging
 
 import httpx

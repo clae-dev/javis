@@ -14,7 +14,7 @@ import hashlib
 import logging
 
 from app.api.hud import hud_manager
-from app.tools.browser import _browser   
+from app.tools.browser import _browser
 
 log = logging.getLogger("javis.browserfeed")  
 

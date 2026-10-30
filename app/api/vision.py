@@ -16,7 +16,14 @@ import logging
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Body, Depends, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import (
+    APIRouter,
+    Body,
+    Depends,
+    HTTPException,
+    WebSocket,
+    WebSocketDisconnect,
+)
 from sqlalchemy import select
 
 from app.api.deps import authenticate_ws, require_token

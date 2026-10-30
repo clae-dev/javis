@@ -116,7 +116,6 @@ async def test_headless_run_cannot_delegate_again(graph):
     실제로 그렇게 돌았다 — 백그라운드 워커가 start_background_task 를 다시 불렀고,
     쓰기 도구라 취소되면서 빈손으로 끝났다. 도구 목록에서 빼는 것으로 막는다.
     """
-    from app.agent.nodes import _get_agent_llm
 
     seen = []
 

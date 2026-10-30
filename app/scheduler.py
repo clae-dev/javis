@@ -10,7 +10,6 @@
 쓰기 도구 확인이 걸리면 실행하지 않고 취소로 정리한 뒤 알리기만 한다.
 """
 
-import asyncio
 import logging
 from datetime import datetime, timedelta, timezone
 

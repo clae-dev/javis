@@ -10,7 +10,6 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from app.headless import Outcome, _answer_of, run_prompt
 
-
 # --- 답변 뽑기 ---
 
 

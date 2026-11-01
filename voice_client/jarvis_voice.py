@@ -327,7 +327,7 @@ class _LocalTTS:
     """
 
     def __init__(self) -> None:
-        self._jobs: "queue.Queue[tuple[str, queue.Queue]]" = queue.Queue()
+        self._jobs: queue.Queue[tuple[str, queue.Queue]] = queue.Queue()
         self._ready = threading.Event()
         self._voice = None
         self._ok = False
@@ -342,7 +342,7 @@ class _LocalTTS:
         """(오디오, 샘플레이트) 또는 실패 시 None. 호출부는 None 이면 클라우드로 간다."""
         if not self._ok:
             return None
-        box: "queue.Queue" = queue.Queue(maxsize=1)
+        box: queue.Queue = queue.Queue(maxsize=1)
         self._jobs.put((text, box))
         try:
             return box.get(timeout=timeout)

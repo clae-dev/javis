@@ -11,7 +11,6 @@ import pytest
 
 from app.memory import indexer
 
-
 # --- DB 흉내 ---
 
 

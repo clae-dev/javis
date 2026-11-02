@@ -167,7 +167,9 @@ async def execute_tools(state: JarvisState) -> dict:
         )
         if not approved:
             for c in write_calls:
-                _spawn(audit.record("tool", c["name"], c["args"], "사용자 취소", ok=False))
+                _spawn(
+                    audit.record("tool", c["name"], c["args"], "사용자 취소", ok=False)
+                )
             return {
                 "messages": [
                     ToolMessage(
@@ -194,7 +196,9 @@ class _MemoryFact(BaseModel):
 
 class _Reflection(BaseModel):
     items: list[_MemoryFact] = Field(default_factory=list)
-    user_mood: str = Field(default="중립", description="대화 끝 시점 사용자의 감정을 한 구절로")
+    user_mood: str = Field(
+        default="중립", description="대화 끝 시점 사용자의 감정을 한 구절로"
+    )
 
 
 async def _update_profile(new_facts: list[_MemoryFact], old_summary: str | None) -> None:

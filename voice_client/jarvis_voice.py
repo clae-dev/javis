@@ -799,8 +799,8 @@ class Jarvis:
             self._tts_play(*clip)
 
     def _start_player(self) -> "tuple[queue.Queue, list[threading.Thread]]":
-        text_q: "queue.Queue[str | None]" = queue.Queue()
-        audio_q: "queue.Queue" = queue.Queue()
+        text_q: queue.Queue[str | None] = queue.Queue()
+        audio_q: queue.Queue = queue.Queue()
         threads = [
             threading.Thread(target=self._fetcher, args=(text_q, audio_q), daemon=True),
             threading.Thread(target=self._player, args=(audio_q,), daemon=True),

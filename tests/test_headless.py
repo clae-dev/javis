@@ -133,7 +133,7 @@ def test_headless_binding_drops_the_delegating_tool():
     from app.tools import TOOLS
 
     names = {t.name for t in TOOLS}
-    assert _HEADLESS_EXCLUDED <= names, "빼려는 도구 이름이 실제 도구와 어긋났다"
+    assert names >= _HEADLESS_EXCLUDED, "빼려는 도구 이름이 실제 도구와 어긋났다"
 
 
 async def test_each_run_gets_its_own_thread(graph):

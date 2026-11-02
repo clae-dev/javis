@@ -568,7 +568,7 @@ class ClapDetector:
 class Jarvis:
     def __init__(self) -> None:
         SetLogLevel(-1)
-        self._model: "Model | None" = None
+        self._model: Model | None = None
         self.q: queue.Queue[bytes] = queue.Queue()
         self.in_dev = _resolve_device(INPUT_HINT, "input")
         self.out_dev = _resolve_device(OUTPUT_HINT, "output")
@@ -586,7 +586,7 @@ class Jarvis:
         # 깨우는 순간이나 말을 시작한 순간에 몇 초씩 멈추면 그대로 놓친다.
         if self.oww is None or self.vad is None:
             _ = self.model
-        self.ws: "websocket.WebSocket | None" = None
+        self.ws: websocket.WebSocket | None = None
         self._ws_used = 0.0
         # 스피커는 하나뿐이다. 알림 스레드와 응답 재생이 동시에 울리지 않게 직렬화한다.
         self._speak_lock = threading.Lock()

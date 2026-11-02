@@ -95,7 +95,11 @@ _HEADLESS_EXCLUDED = {"start_background_task"}
 
 def _get_agent_llm(headless: bool = False):
     if headless not in _agent_llm:
-        tools = [t for t in TOOLS if t.name not in _HEADLESS_EXCLUDED] if headless else TOOLS
+        tools = (
+            [t for t in TOOLS if t.name not in _HEADLESS_EXCLUDED]
+            if headless
+            else TOOLS
+        )
         _agent_llm[headless] = chat(streaming=True, temperature=0.5).bind_tools(tools)
     return _agent_llm[headless]
 
@@ -156,7 +160,9 @@ async def execute_tools(state: JarvisState) -> dict:
             {
                 "type": "confirm",
                 "message": "다음 작업을 실행할까요?",
-                "actions": [{"name": c["name"], "args": c["args"]} for c in write_calls],
+                "actions": [
+                    {"name": c["name"], "args": c["args"]} for c in write_calls
+                ],
             }
         )
         if not approved:

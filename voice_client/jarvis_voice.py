@@ -594,10 +594,10 @@ class Jarvis:
         self._busy = threading.Event()
         self.running = True
         # 마이크 세기 전송용. 슬롯 하나에 최신 값만 담고 보내는 스레드가 비운다.
-        self._level_slot: "tuple[float, float] | None" = None
+        self._level_slot: tuple[float, float] | None = None
         self._level_wake = threading.Event()
         # 포락선처럼 '빠뜨리면 안 되지만 기다릴 이유도 없는' HUD 전송을 모아 두는 줄.
-        self._hud_q: "queue.Queue[tuple[str, str, dict] | None]" = queue.Queue()
+        self._hud_q: queue.Queue[tuple[str, str, dict] | None] = queue.Queue()
 
     @property
     def model(self) -> Model:

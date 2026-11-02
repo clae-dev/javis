@@ -69,7 +69,9 @@ async def make_checkpointer(stack: AsyncExitStack):
 
         path = Path(settings.checkpoint_sqlite_path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        saver = await stack.enter_async_context(AsyncSqliteSaver.from_conn_string(str(path)))
+        saver = await stack.enter_async_context(
+            AsyncSqliteSaver.from_conn_string(str(path))
+        )
         await saver.setup()
         log.info("checkpointer: sqlite (%s)", path)
         return saver
@@ -77,5 +79,7 @@ async def make_checkpointer(stack: AsyncExitStack):
         log.warning("sqlite 체크포인터 실패, 메모리로 폴백: %s", exc)
 
     # 여기까지 오면 재시작 때 대화가 끊긴다. 동작은 하지만 정상은 아니다.
-    log.warning("checkpointer: memory — 재시작하면 대화 맥락과 보류 중인 확인이 사라집니다")
+    log.warning(
+        "checkpointer: memory — 재시작하면 대화 맥락과 보류 중인 확인이 사라집니다"
+    )
     return MemorySaver()

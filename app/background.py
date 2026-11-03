@@ -81,7 +81,9 @@ async def listing(limit: int = 10) -> list[dict]:
                     .limit(limit)
                 )
             )
-        ).scalars().all()
+            .scalars()
+            .all()
+        )
 
     return [
         {

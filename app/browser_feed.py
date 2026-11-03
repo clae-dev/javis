@@ -41,7 +41,7 @@ async def _loop() -> None:
             watchers = hud_manager.count
             if watchers == 0:
                 idle_rounds += 1
-                if idle_rounds > 60:      # 30초 넘게 아무도 안 보면 접는다
+                if idle_rounds > 60:  # 30초 넘게 아무도 안 보면 접는다
                     log.info("보는 사람이 없어 브라우저 피드를 멈춥니다")
                     break
                 await asyncio.sleep(interval)

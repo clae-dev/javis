@@ -34,13 +34,17 @@ async def _finish(task_id: int, status: str, result: str) -> None:
         await session.execute(
             update(BackgroundTask)
             .where(BackgroundTask.id == task_id)
-            .values(status=status, result=result, finished_at=datetime.now(timezone.utc))
+            .values(
+                status=status, result=result, finished_at=datetime.now(timezone.utc)
+            )
         )
         await session.commit()
 
 
 async def _worker(task_id: int, request: str) -> None:
-    outcome = await run_prompt(request, thread_prefix=f"background-{task_id}", timeout=TASK_TIMEOUT)
+    outcome = await run_prompt(
+        request, thread_prefix=f"background-{task_id}", timeout=TASK_TIMEOUT
+    )
     await _finish(task_id, "done" if outcome.ok else "failed", outcome.text)
 
     mark = "✅" if outcome.ok else "⚠️"

@@ -16,7 +16,11 @@ router = APIRouter()
 
 @router.get("/health")
 async def health() -> dict:
-    return {"status": "ok", "assistant": settings.assistant_name, "openai": settings.has_openai}
+    return {
+        "status": "ok",
+        "assistant": settings.assistant_name,
+        "openai": settings.has_openai,
+    }
 
 
 @router.get("/memories", dependencies=[Depends(require_token)])

@@ -37,7 +37,9 @@ def _ensure_writer() -> asyncio.Queue:
     return _queue
 
 
-async def record(kind: str, name: str, request="", response="", ok: bool = True) -> None:
+async def record(
+    kind: str, name: str, request="", response="", ok: bool = True
+) -> None:
     """감사 로그를 남긴다. 실제 쓰기는 뒤에서 묶어서 한다.
 
     절대 본 흐름을 막지 않는다 — 큐에 넣는 것으로 끝이고, 실패는 삼킨다.
@@ -64,7 +66,9 @@ async def flush(timeout: float = 5.0) -> None:
     try:
         await asyncio.wait_for(_queue.join(), timeout)
     except (TimeoutError, asyncio.TimeoutError):
-        log.warning("감사 로그를 다 쓰지 못한 채 종료합니다 (남은 %d건)", _queue.qsize())
+        log.warning(
+            "감사 로그를 다 쓰지 못한 채 종료합니다 (남은 %d건)", _queue.qsize()
+        )
 
 
 async def _write_forever() -> None:

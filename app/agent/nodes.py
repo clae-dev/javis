@@ -242,7 +242,9 @@ async def _reflect_worker(
 
         new_facts = [f for f in result.items if f.importance >= 4]
         if new_facts:
-            await long_term.save_many([(f.content, f.category, f.importance) for f in new_facts])
+            await long_term.save_many(
+                [(f.content, f.category, f.importance) for f in new_facts]
+            )
             await _update_profile(new_facts, old_summary)
     except Exception as exc:
         log.warning("반추 단계 실패(무시): %s", exc)

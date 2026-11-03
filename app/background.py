@@ -49,7 +49,10 @@ async def _worker(task_id: int, request: str) -> None:
 
     mark = "✅" if outcome.ok else "⚠️"
     await manager.broadcast(
-        {"type": "proactive", "content": f"{mark} 부탁하신 작업이 끝났습니다: {request}\n\n{outcome.text}"}
+        {
+            "type": "proactive",
+            "content": f"{mark} 부탁하신 작업이 끝났습니다: {request}\n\n{outcome.text}",
+        }
     )
 
 
@@ -71,8 +74,12 @@ async def listing(limit: int = 10) -> list[dict]:
     """최근 작업들. 진행 중인 것이 먼저 보이게 최신순으로."""
     async with async_session() as session:
         rows = (
-            await session.execute(
-                select(BackgroundTask).order_by(BackgroundTask.created_at.desc()).limit(limit)
+            (
+                await session.execute(
+                    select(BackgroundTask)
+                    .order_by(BackgroundTask.created_at.desc())
+                    .limit(limit)
+                )
             )
         ).scalars().all()
 

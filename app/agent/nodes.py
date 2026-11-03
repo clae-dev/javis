@@ -215,7 +215,9 @@ async def _update_profile(
     await update_summary(text)
 
 
-async def _reflect_worker(messages: list, old_summary: str | None, thread_id: str) -> None:
+async def _reflect_worker(
+    messages: list, old_summary: str | None, thread_id: str
+) -> None:
     """기억 추출 + 프로필 갱신 + 다음 턴 감정 추출. 응답 경로 밖에서 도는 곁가지 작업.
 
     기억 추출과 감정 읽기를 한 번의 구조화 호출로 묶어, 백그라운드 LLM 왕복을 1회로 둔다.
@@ -225,7 +227,9 @@ async def _reflect_worker(messages: list, old_summary: str | None, thread_id: st
         transcript = "\n".join(
             f"{'사용자' if isinstance(m, HumanMessage) else '비서'}: {m.content}"
             for m in messages
-            if isinstance(m, (HumanMessage, AIMessage)) and isinstance(m.content, str) and m.content
+            if isinstance(m, (HumanMessage, AIMessage))
+            and isinstance(m.content, str)
+            and m.content
         )
         if not transcript.strip():
             return

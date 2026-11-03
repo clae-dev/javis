@@ -44,7 +44,9 @@ async def _stream(ws: WebSocket, payload, config) -> bool:
                 continue
             for m in update.get("messages", []):
                 for call in getattr(m, "tool_calls", None) or []:
-                    await manager.send(ws, {"type": "tool", "status": "running", "name": call["name"]})
+                    await manager.send(
+                        ws, {"type": "tool", "status": "running", "name": call["name"]}
+                    )
             if node == "tools":
                 await manager.send(ws, {"type": "tool", "status": "done"})
     return False

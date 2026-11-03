@@ -201,9 +201,13 @@ class _Reflection(BaseModel):
     )
 
 
-async def _update_profile(new_facts: list[_MemoryFact], old_summary: str | None) -> None:
+async def _update_profile(
+    new_facts: list[_MemoryFact], old_summary: str | None
+) -> None:
     facts_text = "\n".join(f"- ({f.category}) {f.content}" for f in new_facts)
-    message = f"[기존 프로필]\n{old_summary or '(없음)'}\n\n[새로 알게 된 사실]\n{facts_text}"
+    message = (
+        f"[기존 프로필]\n{old_summary or '(없음)'}\n\n[새로 알게 된 사실]\n{facts_text}"
+    )
     updated = await fast().ainvoke(
         [SystemMessage(content=PROFILE_UPDATE_PROMPT), HumanMessage(content=message)]
     )

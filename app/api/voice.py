@@ -17,7 +17,9 @@ async def speech_to_text(file: UploadFile = File(...), language: str = "ko") -> 
     audio = await file.read()
     if not audio:
         raise HTTPException(400, "오디오가 비었습니다.")
-    text = await stt.transcribe(audio, filename=file.filename or "audio.webm", language=language)
+    text = await stt.transcribe(
+        audio, filename=file.filename or "audio.webm", language=language
+    )
     return {"text": text}
 
 

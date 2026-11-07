@@ -47,8 +47,12 @@ class Reminder(Base):
         DateTime(timezone=True), nullable=True
     )
     done: Mapped[bool] = mapped_column(Boolean, default=False)
-    notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    notified_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
 
 
 class Document(Base):
@@ -104,7 +108,9 @@ class KnownFace(Base):
     name: Mapped[str] = mapped_column(String(64), unique=True)
     relation: Mapped[str] = mapped_column(String(64), default="")
     embedding: Mapped[list[float]] = mapped_column(Vector(settings.face_embedding_dim))
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
 
 
 class ScheduledJob(Base):

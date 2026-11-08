@@ -14,7 +14,9 @@ _embeddings: OpenAIEmbeddings | None = None
 _openai: AsyncOpenAI | None = None
 
 
-def chat(model: str | None = None, *, streaming: bool = False, temperature: float = 0.3) -> ChatOpenAI:
+def chat(
+    model: str | None = None, *, streaming: bool = False, temperature: float = 0.3
+) -> ChatOpenAI:
     model = model or settings.llm_model
     key = f"{model}:{streaming}:{temperature}"
     if key not in _chat_cache:

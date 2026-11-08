@@ -38,7 +38,11 @@ def _answer_of(state: dict) -> str:
     from langchain_core.messages import AIMessage
 
     for message in reversed(state.get("messages") or []):
-        if isinstance(message, AIMessage) and isinstance(message.content, str) and message.content.strip():
+        if (
+            isinstance(message, AIMessage)
+            and isinstance(message.content, str)
+            and message.content.strip()
+        ):
             return message.content.strip()
     return ""
 
@@ -68,7 +72,9 @@ async def run_prompt(prompt: str, *, thread_prefix: str, timeout: float) -> Outc
 
     notice = ""
     try:
-        state = await asyncio.wait_for(runtime.graph.ainvoke(payload, config=config), timeout=timeout)
+        state = await asyncio.wait_for(
+            runtime.graph.ainvoke(payload, config=config), timeout=timeout
+        )
         if "__interrupt__" in state:
             blocked = state["__interrupt__"][0].value or {}
             names = ", ".join(a.get("name", "?") for a in blocked.get("actions", []))

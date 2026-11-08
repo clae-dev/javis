@@ -80,7 +80,8 @@ async def run_prompt(prompt: str, *, thread_prefix: str, timeout: float) -> Outc
             names = ", ".join(a.get("name", "?") for a in blocked.get("actions", []))
             notice = f"\n\n(확인이 필요한 작업이라 실행하지 않았습니다: {names})"
             state = await asyncio.wait_for(
-                runtime.graph.ainvoke(Command(resume=False), config=config), timeout=timeout
+                runtime.graph.ainvoke(Command(resume=False), config=config),
+                timeout=timeout,
             )
         return Outcome(_answer_of(state) or "(답변이 비었습니다)", notice, ok=True)
     except asyncio.TimeoutError:

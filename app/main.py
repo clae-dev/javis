@@ -15,7 +15,9 @@ from app.db import audit
 from app.db.session import init_db
 from app.tools import browser
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s | %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s | %(message)s"
+)
 log = logging.getLogger("javis")
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -32,8 +34,12 @@ async def lifespan(app: FastAPI):
         await background.clear_stale()
         await scheduler.start()
         if not settings.javis_token:
-            log.warning("JAVIS_TOKEN 이 비어 있습니다 — 인증 없이 열립니다. 이 기계 밖에 노출하지 마세요.")
-        log.info("%s 준비 완료 (OpenAI=%s)", settings.assistant_name, settings.has_openai)
+            log.warning(
+                "JAVIS_TOKEN 이 비어 있습니다 — 인증 없이 열립니다. 이 기계 밖에 노출하지 마세요."
+            )
+        log.info(
+            "%s 준비 완료 (OpenAI=%s)", settings.assistant_name, settings.has_openai
+        )
         try:
             yield
         finally:

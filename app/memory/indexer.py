@@ -42,7 +42,15 @@ _EMBED_BATCH = 64
 _INDEX_CONCURRENCY = 4
 
 # 옵시디언 내부 폴더와 흔한 잡동사니. 색인해 봐야 검색만 더러워진다.
-_SKIP_DIRS = {".obsidian", ".git", ".trash", "node_modules", "__pycache__", ".venv", "venv"}
+_SKIP_DIRS = {
+    ".obsidian",
+    ".git",
+    ".trash",
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    "venv",
+}
 
 _FRONTMATTER = re.compile(r"\A---\r?\n.*?\r?\n---\r?\n", re.DOTALL)
 _HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
@@ -208,7 +216,9 @@ async def _load_state() -> dict[str, tuple[float, str]]:
     건 두 컬럼뿐이라 행 전체(=조각 수천 개의 부모)를 끌어올 이유도 없다.
     """
     async with async_session() as session:
-        rows = await session.execute(select(Document.path, Document.mtime, Document.sha))
+        rows = await session.execute(
+            select(Document.path, Document.mtime, Document.sha)
+        )
         return {path: (mtime, sha) for path, mtime, sha in rows}
 
 

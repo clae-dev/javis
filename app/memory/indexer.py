@@ -277,7 +277,9 @@ async def _index_file(
     if chunks:
         payloads = [_embed_text(title, c) for c in chunks]
         for i in range(0, len(payloads), _EMBED_BATCH):
-            vectors.extend(await embeddings().aembed_documents(payloads[i : i + _EMBED_BATCH]))
+            vectors.extend(
+                await embeddings().aembed_documents(payloads[i : i + _EMBED_BATCH])
+            )
 
     async with async_session() as session:
         row = (
@@ -285,7 +287,9 @@ async def _index_file(
         ).scalar_one_or_none()
         if row is None:
             # 빈 파일도 기록은 남긴다. 안 그러면 매 주기마다 다시 읽는다.
-            row = Document(path=rel, title=title, sha=sha, mtime=mtime, chunks=len(chunks))
+            row = Document(
+                path=rel, title=title, sha=sha, mtime=mtime, chunks=len(chunks)
+            )
             session.add(row)
             await session.flush()
         else:

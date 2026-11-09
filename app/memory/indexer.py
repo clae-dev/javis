@@ -381,7 +381,9 @@ async def reindex() -> str:
         indexed = sum(1 for m in made if m)
         chunks = sum(m for m in made if m)
 
-        removed = await _drop_missing({p.relative_to(root).as_posix() for p in files}, known)
+        removed = await _drop_missing(
+            {p.relative_to(root).as_posix() for p in files}, known
+        )
 
     parts = [f"노트 {len(files)}개 확인"]
     if indexed:

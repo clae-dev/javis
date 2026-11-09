@@ -57,6 +57,8 @@ app.include_router(voice.router)
 app.include_router(ws.router)
 app.include_router(hud.router)
 app.include_router(vision.router)
+
+
 class _RevalidatingStatic(StaticFiles):
     """정적 파일을 캐시하되, 쓰기 전에 서버에 한 번 물어보게 한다.
 

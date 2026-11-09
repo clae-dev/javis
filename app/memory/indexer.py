@@ -329,8 +329,10 @@ async def _drop_missing(seen: set[str], known: dict[str, tuple[float, str]]) -> 
 
     async with async_session() as session:
         rows = (
-            await session.execute(select(Document).where(Document.path.in_(gone)))
-        ).scalars().all()
+            (await session.execute(select(Document).where(Document.path.in_(gone))))
+            .scalars()
+            .all()
+        )
         if rows:
             await session.execute(
                 delete(DocumentChunk).where(
@@ -371,7 +373,9 @@ async def reindex() -> str:
         known = await _load_state()
 
         sem = asyncio.Semaphore(_INDEX_CONCURRENCY)
-        made = await asyncio.gather(*(_index_guarded(p, root, known, sem) for p in files))
+        made = await asyncio.gather(
+            *(_index_guarded(p, root, known, sem) for p in files)
+        )
 
         failed = sum(1 for m in made if m is None)
         indexed = sum(1 for m in made if m)

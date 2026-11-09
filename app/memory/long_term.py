@@ -36,7 +36,9 @@ class LongTermMemory:
             _embed_cache.popitem(last=False)
         return vec
 
-    async def save(self, content: str, category: str = "general", importance: int = 5) -> None:
+    async def save(
+        self, content: str, category: str = "general", importance: int = 5
+    ) -> None:
         content = content.strip()
         if not content:
             return

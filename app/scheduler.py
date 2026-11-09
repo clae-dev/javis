@@ -46,7 +46,9 @@ async def _check_due_reminders() -> None:
         due = (await session.execute(stmt)).scalars().all()
         for reminder in due:
             reminder.notified_at = now
-            await manager.broadcast({"type": "proactive", "content": f"⏰ 리마인더: {reminder.content}"})
+            await manager.broadcast(
+                {"type": "proactive", "content": f"⏰ 리마인더: {reminder.content}"}
+            )
         if due:
             await session.commit()
 
@@ -58,7 +60,9 @@ async def _morning_briefing() -> None:
         events = await get_upcoming_events.ainvoke({"days": 1})
         if isinstance(events, list) and events:
             lines = "\n".join(f"- {e['summary']} ({e['start']})" for e in events)
-            await manager.broadcast({"type": "proactive", "content": f"☀️ 오늘 일정\n{lines}"})
+            await manager.broadcast(
+                {"type": "proactive", "content": f"☀️ 오늘 일정\n{lines}"}
+            )
     except Exception as exc:
         log.debug("아침 브리핑 건너뜀: %s", exc)
 

@@ -190,7 +190,10 @@ async def _invoke(
     except asyncio.TimeoutError:
         proc.kill()
         await proc.wait()
-        return "작업이 3분 안에 끝나지 않았어요. 조금 뒤에 다시 물어봐 주세요.", session_id
+        return (
+            "작업이 3분 안에 끝나지 않았어요. 조금 뒤에 다시 물어봐 주세요.",
+            session_id,
+        )
 
     stdout = out.decode("utf-8", "replace").strip()
     stderr = err.decode("utf-8", "replace").strip()
@@ -220,7 +223,9 @@ async def _invoke(
     return result, data.get("session_id") or session_id
 
 
-async def _run(project_hint: str, prompt: str, tools: str, style: str, permission_mode: str | None) -> str:
+async def _run(
+    project_hint: str, prompt: str, tools: str, style: str, permission_mode: str | None
+) -> str:
     exe = shutil.which("claude")
     if exe is None or not settings.code_projects:
         return SETUP_HINT

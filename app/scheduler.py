@@ -89,9 +89,13 @@ async def _run_job(job_id: int) -> None:
 
     # 승인해 줄 사람이 없는 시간대에 도는 만큼, 쓰기 도구 확인이 걸리면 실행하지 않고
     # 취소로 정리한 뒤 알리기만 한다. 그 처리는 headless 가 맡는다.
-    result = await run_prompt(prompt, thread_prefix=f"schedule-{name}", timeout=JOB_TIMEOUT)
+    result = await run_prompt(
+        prompt, thread_prefix=f"schedule-{name}", timeout=JOB_TIMEOUT
+    )
 
-    await manager.broadcast({"type": "proactive", "content": f"🗓 {name}\n{result.text}"})
+    await manager.broadcast(
+        {"type": "proactive", "content": f"🗓 {name}\n{result.text}"}
+    )
 
     async with async_session() as session:
         job = await session.get(ScheduledJob, job_id)

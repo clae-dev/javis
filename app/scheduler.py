@@ -144,8 +144,14 @@ def validate_cron(cron: str) -> str | None:
 async def _load_jobs() -> None:
     async with async_session() as session:
         rows = (
-            await session.execute(select(ScheduledJob).where(ScheduledJob.enabled.is_(True)))
-        ).scalars().all()
+            (
+                await session.execute(
+                    select(ScheduledJob).where(ScheduledJob.enabled.is_(True))
+                )
+            )
+            .scalars()
+            .all()
+        )
 
     for job in rows:
         if err := add_job(job):
@@ -164,7 +170,9 @@ async def start() -> None:
         return
     _scheduler = AsyncIOScheduler(timezone=settings.timezone)
     _scheduler.add_job(_check_due_reminders, "interval", seconds=60, id="due_reminders")
-    _scheduler.add_job(_morning_briefing, "cron", hour=8, minute=0, id="morning_briefing")
+    _scheduler.add_job(
+        _morning_briefing, "cron", hour=8, minute=0, id="morning_briefing"
+    )
     if settings.notes_path:
         # 기동 직후 한 번 훑고(밖에서 고친 노트를 바로 반영) 이후 주기적으로 돈다.
         _scheduler.add_job(

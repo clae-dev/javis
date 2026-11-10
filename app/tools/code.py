@@ -31,8 +31,12 @@ _READ_TOOLS = "Read,Grep,Glob"
 _EDIT_TOOLS = "Read,Grep,Glob,Edit,Write"
 
 # 결과는 음성으로 읽힌다. 길게 늘어놓으면 듣는 사람이 놓친다.
-_ASK_STYLE = "한국어로 답해라. 핵심만 다섯 문장 이내로, 코드 블록은 꼭 필요할 때만 쓴다."
-_EDIT_STYLE = "한국어로 답해라. 작업이 끝나면 무엇을 왜 바꿨는지 세 문장 이내로 요약해라."
+_ASK_STYLE = (
+    "한국어로 답해라. 핵심만 다섯 문장 이내로, 코드 블록은 꼭 필요할 때만 쓴다."
+)
+_EDIT_STYLE = (
+    "한국어로 답해라. 작업이 끝나면 무엇을 왜 바꿨는지 세 문장 이내로 요약해라."
+)
 
 _TIMEOUT = 180.0
 
@@ -120,7 +124,9 @@ def _save_sessions(sessions: dict[str, str]) -> None:
     path = _sessions_path()
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(sessions, ensure_ascii=False, indent=2), encoding="utf-8")
+        path.write_text(
+            json.dumps(sessions, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
     except Exception as exc:
         log.warning("코드 세션 저장 실패(무시): %s", exc)
 

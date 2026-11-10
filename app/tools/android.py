@@ -86,7 +86,9 @@ def _command(exe: str, args: list[str]) -> list[str]:
     return base + args
 
 
-async def _adb(args: list[str], *, timeout: float = _TIMEOUT) -> tuple[bytes, str | None]:
+async def _adb(
+    args: list[str], *, timeout: float = _TIMEOUT
+) -> tuple[bytes, str | None]:
     """(stdout, 오류메시지). adb 는 기기 문제도 종료코드 1 로 알려준다."""
     exe = _exe()
     if exe is None:
@@ -110,7 +112,9 @@ async def _adb(args: list[str], *, timeout: float = _TIMEOUT) -> tuple[bytes, st
         return b"", "폰이 제때 응답하지 않았습니다."
 
     if proc.returncode != 0:
-        detail = err.decode("utf-8", "replace").strip() or f"종료 코드 {proc.returncode}"
+        detail = (
+            err.decode("utf-8", "replace").strip() or f"종료 코드 {proc.returncode}"
+        )
         lowered = detail.lower()
         if "no devices" in lowered or "device not found" in lowered or "offline" in lowered:
             return b"", SETUP_HINT

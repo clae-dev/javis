@@ -30,7 +30,9 @@ def _fetch_recent(max_results: int, query: str) -> list[dict] | str:
     def _collect(req_id: str, msg, exc):
         if exc is not None or msg is None:
             return
-        headers = {h["name"]: h["value"] for h in msg.get("payload", {}).get("headers", [])}
+        headers = {
+            h["name"]: h["value"] for h in msg.get("payload", {}).get("headers", [])
+        }
         by_id[req_id] = {
             "id": req_id,
             "from": headers.get("From", ""),
@@ -42,7 +44,9 @@ def _fetch_recent(max_results: int, query: str) -> list[dict] | str:
     batch = service.new_batch_http_request(callback=_collect)
     for ref in refs:
         batch.add(
-            service.users().messages().get(
+            service.users()
+            .messages()
+            .get(
                 userId="me",
                 id=ref["id"],
                 format="metadata",

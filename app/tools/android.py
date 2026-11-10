@@ -158,7 +158,11 @@ async def _resolve_package(name: str) -> tuple[str | None, str | None]:
     out, err = await _shell("pm list packages")
     if err:
         return None, err
-    packages = [line.partition(":")[2].strip() for line in out.splitlines() if line.startswith("package:")]
+    packages = [
+        line.partition(":")[2].strip()
+        for line in out.splitlines()
+        if line.startswith("package:")
+    ]
     hits = [p for p in packages if key in _norm(p)]
     if not hits:
         return None, f"'{name}' 앱을 폰에서 찾지 못했습니다."
@@ -169,7 +173,9 @@ async def _resolve_package(name: str) -> tuple[str | None, str | None]:
 # --- 도구 ---
 
 
-_NOTIF_FIELD = re.compile(r"android\.(title|text)=\w*(?:String|CharSequence)?\s*\((.*)\)\s*$")
+_NOTIF_FIELD = re.compile(
+    r"android\.(title|text)=\w*(?:String|CharSequence)?\s*\((.*)\)\s*$"
+)
 _NOTIF_PKG = re.compile(r"\bpkg=([\w.]+)")
 
 

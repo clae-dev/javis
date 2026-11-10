@@ -330,13 +330,14 @@ async def place_call(to: str) -> str:
     # 문자와 같은 이유로 기본값을 안전한 쪽에 둔다.
     action = "CALL" if settings.android_call_autodial else "DIAL"
     cmd = (
-        f"am start -a android.intent.action.{action} "
-        f"-d {shlex.quote('tel:' + number)}"
+        f"am start -a android.intent.action.{action} -d {shlex.quote('tel:' + number)}"
     )
     _, err = await _shell(cmd)
     if err:
         return err
 
     if not settings.android_call_autodial:
-        return f"{number} 을(를) 다이얼러에 띄워 뒀습니다. 폰에서 통화 버튼만 눌러 주세요."
+        return (
+            f"{number} 을(를) 다이얼러에 띄워 뒀습니다. 폰에서 통화 버튼만 눌러 주세요."
+        )
     return f"{number} 으로 전화를 걸었습니다."

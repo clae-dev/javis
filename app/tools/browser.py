@@ -216,7 +216,9 @@ async def browse_extract(url: str, selector: str, attribute: str = "") -> str:
         elements = await page.query_selector_all(selector)
         values = []
         for el in elements[:MAX_ITEMS]:
-            value = await (el.get_attribute(attribute) if attribute else el.inner_text())
+            value = await (
+                el.get_attribute(attribute) if attribute else el.inner_text()
+            )
             if value and (value := " ".join(value.split())):
                 values.append(value)
         total = len(elements)

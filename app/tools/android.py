@@ -116,12 +116,19 @@ async def _adb(
             err.decode("utf-8", "replace").strip() or f"종료 코드 {proc.returncode}"
         )
         lowered = detail.lower()
-        if "no devices" in lowered or "device not found" in lowered or "offline" in lowered:
+        if (
+            "no devices" in lowered
+            or "device not found" in lowered
+            or "offline" in lowered
+        ):
             return b"", SETUP_HINT
         if "unauthorized" in lowered:
             return b"", "폰 화면에 뜬 'USB 디버깅 허용' 을 눌러 주세요."
         if "more than one" in lowered:
-            return b"", "기기가 여러 대 붙어 있습니다. .env 의 ANDROID_SERIAL 로 하나를 지정해 주세요."
+            return (
+                b"",
+                "기기가 여러 대 붙어 있습니다. .env 의 ANDROID_SERIAL 로 하나를 지정해 주세요.",
+            )
         return b"", f"폰 명령이 실패했습니다: {detail[:300]}"
 
     return out, None

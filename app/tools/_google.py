@@ -28,7 +28,9 @@ def _load_credentials():
     if not os.path.exists(settings.google_token_path):
         return None
 
-    creds = Credentials.from_authorized_user_file(settings.google_token_path, GOOGLE_SCOPES)
+    creds = Credentials.from_authorized_user_file(
+        settings.google_token_path, GOOGLE_SCOPES
+    )
     if not creds.valid and creds.expired and creds.refresh_token:
         creds.refresh(Request())
         with open(settings.google_token_path, "w", encoding="utf-8") as f:

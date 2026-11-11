@@ -60,7 +60,9 @@ def _fetch_recent(max_results: int, query: str) -> list[dict] | str:
 
 
 @tool
-async def list_recent_emails(max_results: int = 10, query: str = "") -> list[dict] | str:
+async def list_recent_emails(
+    max_results: int = 10, query: str = ""
+) -> list[dict] | str:
     """받은 편지함 메일을 조회한다.
 
     Args:

@@ -68,14 +68,19 @@ async def _bridge() -> str | None:
 # --- HTTP ---
 
 
-async def _request(method: str, path: str, payload: dict | None = None) -> tuple[Any, str | None]:
+async def _request(
+    method: str, path: str, payload: dict | None = None
+) -> tuple[Any, str | None]:
     """(데이터, 오류메시지). 오류메시지가 있으면 데이터는 무시한다."""
     if not settings.hue_app_key:
         return None, SETUP_HINT
 
     ip = await _bridge()
     if not ip:
-        return None, "휴 브리지를 찾지 못했습니다. .env 의 HUE_BRIDGE_IP 에 주소를 직접 넣어 주세요."
+        return (
+            None,
+            "휴 브리지를 찾지 못했습니다. .env 의 HUE_BRIDGE_IP 에 주소를 직접 넣어 주세요.",
+        )
 
     url = f"https://{ip}/clip/v2/resource{path}"
     headers = {"hue-application-key": settings.hue_app_key}

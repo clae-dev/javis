@@ -213,12 +213,18 @@ async def _targets() -> tuple[list[dict], str | None]:
 
     for room in rooms or []:
         group = next(
-            (s["rid"] for s in room.get("services", []) if s.get("rtype") == "grouped_light"),
+            (
+                s["rid"]
+                for s in room.get("services", [])
+                if s.get("rtype") == "grouped_light"
+            ),
             None,
         )
         if not group:
             continue
-        members = {c["rid"] for c in room.get("children", []) if c.get("rtype") == "device"}
+        members = {
+            c["rid"] for c in room.get("children", []) if c.get("rtype") == "device"
+        }
         targets.append(
             {
                 "kind": "room",

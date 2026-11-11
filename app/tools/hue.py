@@ -251,8 +251,7 @@ async def get_hue_lights() -> list[dict] | str:
     if not targets:
         return "등록된 조명이 없습니다."
     return [
-        {k: v for k, v in t.items() if k != "id" and v is not None}
-        for t in targets
+        {k: v for k, v in t.items() if k != "id" and v is not None} for t in targets
     ]
 
 

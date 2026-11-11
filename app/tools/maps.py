@@ -47,7 +47,11 @@ def _minutes(seconds: int) -> str:
     minutes = round(seconds / 60)
     if minutes < 60:
         return f"{minutes}분"
-    return f"{minutes // 60}시간 {minutes % 60}분" if minutes % 60 else f"{minutes // 60}시간"
+    return (
+        f"{minutes // 60}시간 {minutes % 60}분"
+        if minutes % 60
+        else f"{minutes // 60}시간"
+    )
 
 
 def _km(meters: int) -> str:
@@ -66,7 +70,10 @@ async def _get(url: str, params: dict) -> tuple[dict | None, str | None]:
     if res.status_code == 401:
         return None, SETUP_HINT
     if res.status_code == 403:
-        return None, "카카오 길찾기 사용 권한이 없습니다. 개발자 콘솔에서 신청해 주세요."
+        return (
+            None,
+            "카카오 길찾기 사용 권한이 없습니다. 개발자 콘솔에서 신청해 주세요.",
+        )
     if res.status_code >= 400:
         return None, f"지도 요청이 거부됐습니다 ({res.status_code})."
 

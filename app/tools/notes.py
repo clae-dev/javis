@@ -139,7 +139,11 @@ async def append_note(path: str, content: str) -> str:
 
     existed = resolved.is_file()
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-    block = f"\n\n## {stamp}\n\n{content.strip()}\n" if existed else f"# {resolved.stem}\n\n{content.strip()}\n"
+    block = (
+        f"\n\n## {stamp}\n\n{content.strip()}\n"
+        if existed
+        else f"# {resolved.stem}\n\n{content.strip()}\n"
+    )
 
     def write() -> None:
         resolved.parent.mkdir(parents=True, exist_ok=True)
@@ -188,7 +192,9 @@ async def narrate_notes(topic: str, minutes: int = 4) -> str:
     target = min(max(int(minutes), 1), 10) * CHARS_PER_MINUTE
     target = min(target, MAX_SCRIPT)
 
-    source = "\n\n".join(f"[{h['note']} — {h['section']}]\n{h['content']}" for h in hits)
+    source = "\n\n".join(
+        f"[{h['note']} — {h['section']}]\n{h['content']}" for h in hits
+    )
     message = f"주제: {topic}\n목표 길이: 약 {target}자\n\n[노트 조각]\n{source}"
 
     reply = await fast(temperature=0.4).ainvoke(

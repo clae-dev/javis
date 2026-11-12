@@ -11,7 +11,11 @@ def _tavily(query: str, max_results: int) -> list[dict]:
     client = TavilyClient(api_key=settings.tavily_api_key)
     data = client.search(query=query, max_results=max_results)
     return [
-        {"title": r.get("title", ""), "url": r.get("url", ""), "snippet": r.get("content", "")}
+        {
+            "title": r.get("title", ""),
+            "url": r.get("url", ""),
+            "snippet": r.get("content", ""),
+        }
         for r in data.get("results", [])
     ]
 
@@ -22,7 +26,11 @@ def _ddg(query: str, max_results: int) -> list[dict]:
     with DDGS() as ddgs:
         results = ddgs.text(query, max_results=max_results)
     return [
-        {"title": r.get("title", ""), "url": r.get("href", ""), "snippet": r.get("body", "")}
+        {
+            "title": r.get("title", ""),
+            "url": r.get("href", ""),
+            "snippet": r.get("body", ""),
+        }
         for r in results
     ]
 

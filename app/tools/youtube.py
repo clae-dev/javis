@@ -35,7 +35,10 @@ def _service():
         from googleapiclient.discovery import build
 
         service = _local.youtube = build(
-            "youtube", "v3", developerKey=settings.youtube_api_key, cache_discovery=False
+            "youtube",
+            "v3",
+            developerKey=settings.youtube_api_key,
+            cache_discovery=False,
         )
     return service
 
@@ -53,7 +56,9 @@ def _duration(iso: str) -> str:
         return iso or ""
     days, hours, minutes, seconds = (int(g or 0) for g in m.groups())
     hours += days * 24
-    return f"{hours}:{minutes:02d}:{seconds:02d}" if hours else f"{minutes}:{seconds:02d}"
+    return (
+        f"{hours}:{minutes:02d}:{seconds:02d}" if hours else f"{minutes}:{seconds:02d}"
+    )
 
 
 def _int(value) -> int | None:

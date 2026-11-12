@@ -56,7 +56,11 @@ async def create_schedule(name: str, cron: str, prompt: str) -> str:
         ).scalar_one_or_none()
 
         if existing is not None:
-            existing.cron, existing.prompt, existing.enabled = cron, prompt.strip(), True
+            existing.cron, existing.prompt, existing.enabled = (
+                cron,
+                prompt.strip(),
+                True,
+            )
             job = existing
             verb = "수정"
         else:
@@ -77,8 +81,14 @@ async def list_schedules() -> list[dict] | str:
     """등록해 둔 정기 작업 목록을 본다."""
     async with async_session() as session:
         rows = (
-            await session.execute(select(ScheduledJob).order_by(ScheduledJob.created_at))
-        ).scalars().all()
+            (
+                await session.execute(
+                    select(ScheduledJob).order_by(ScheduledJob.created_at)
+                )
+            )
+            .scalars()
+            .all()
+        )
 
     if not rows:
         return "등록된 정기 작업이 없습니다."

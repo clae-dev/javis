@@ -113,7 +113,9 @@ async def delete_schedule(name: str) -> str:
     """
     async with async_session() as session:
         job = (
-            await session.execute(select(ScheduledJob).where(ScheduledJob.name == name.strip()))
+            await session.execute(
+                select(ScheduledJob).where(ScheduledJob.name == name.strip())
+            )
         ).scalar_one_or_none()
         if job is None:
             return f"'{name}' 이라는 정기 작업이 없습니다."

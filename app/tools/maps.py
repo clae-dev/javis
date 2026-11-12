@@ -210,5 +210,7 @@ async def get_directions(
         lines.append("- " + ", ".join(parts))
 
     # 폰에서 바로 길안내를 띄울 수 있는 주소. 좌표는 위도,경도 순이다.
-    lines.append(f"길안내: https://map.kakao.com/link/to/{end['name']},{end['y']},{end['x']}")
+    lines.append(
+        f"길안내: https://map.kakao.com/link/to/{end['name']},{end['y']},{end['x']}"
+    )
     return "\n".join(lines)

@@ -154,7 +154,9 @@ async def search_place(query: str, near: str = "") -> list[dict] | str:
 
 
 @tool
-async def get_directions(destination: str, origin: str = "", priority: str = "recommend") -> str:
+async def get_directions(
+    destination: str, origin: str = "", priority: str = "recommend"
+) -> str:
     """차로 얼마나 걸리는지 알아본다. 소요시간·거리·통행료를 돌려준다.
 
     운전 중에 쓰는 도구라 답이 짧다. 지도를 띄워야 하면 돌려준 주소를
@@ -198,7 +200,10 @@ async def get_directions(destination: str, origin: str = "", priority: str = "re
     lines = [f"{start['name']} → {end['name']}"]
     for route in routes[:3]:
         summary = route.get("summary") or {}
-        parts = [_minutes(int(summary.get("duration", 0))), _km(int(summary.get("distance", 0)))]
+        parts = [
+            _minutes(int(summary.get("duration", 0))),
+            _km(int(summary.get("distance", 0))),
+        ]
         fare = summary.get("fare") or {}
         if toll := fare.get("toll"):
             parts.append(f"통행료 {toll:,}원")

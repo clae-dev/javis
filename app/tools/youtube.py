@@ -75,7 +75,9 @@ def _search(query: str, max_results: int, order: str) -> list[dict]:
     res = (
         _service()
         .search()
-        .list(q=query, part="snippet", type="video", maxResults=max_results, order=order)
+        .list(
+            q=query, part="snippet", type="video", maxResults=max_results, order=order
+        )
         .execute()
     )
     return [
@@ -108,7 +110,9 @@ def _videos(ids: list[str]) -> list[dict]:
                 "title": snippet.get("title", ""),
                 "channel": snippet.get("channelTitle", ""),
                 "published": snippet.get("publishedAt", "")[:10],
-                "duration": _duration(item.get("contentDetails", {}).get("duration", "")),
+                "duration": _duration(
+                    item.get("contentDetails", {}).get("duration", "")
+                ),
                 "views": _int(stats.get("viewCount")),
                 "likes": _int(stats.get("likeCount")),
                 "comments": _int(stats.get("commentCount")),

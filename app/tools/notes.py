@@ -200,7 +200,9 @@ async def narrate_notes(topic: str, minutes: int = 4) -> str:
     reply = await fast(temperature=0.4).ainvoke(
         [SystemMessage(content=NARRATE_PROMPT), HumanMessage(content=message)]
     )
-    script = (reply.content if isinstance(reply.content, str) else str(reply.content)).strip()
+    script = (
+        reply.content if isinstance(reply.content, str) else str(reply.content)
+    ).strip()
     if not script:
         return "대본을 만들지 못했습니다."
     script = script[:MAX_SCRIPT]

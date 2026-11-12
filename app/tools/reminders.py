@@ -44,7 +44,9 @@ async def list_reminders(include_done: bool = False) -> list[dict]:
         include_done: True 면 완료된 것도 포함.
     """
     async with async_session() as session:
-        stmt = select(Reminder).order_by(Reminder.due_at.is_(None), Reminder.due_at.asc())
+        stmt = select(Reminder).order_by(
+            Reminder.due_at.is_(None), Reminder.due_at.asc()
+        )
         if not include_done:
             stmt = stmt.where(Reminder.done.is_(False))
         rows = await session.execute(stmt)

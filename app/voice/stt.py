@@ -16,9 +16,13 @@ def _load_local():
     if _local_model is None:
         from faster_whisper import WhisperModel
 
-        log.info("로컬 STT 모델 로드 중: %s (최초 1회 다운로드)", settings.stt_local_model)
+        log.info(
+            "로컬 STT 모델 로드 중: %s (최초 1회 다운로드)", settings.stt_local_model
+        )
         # int8 양자화 CPU 실행 — GPU 없이도 실시간에 가깝고 메모리를 덜 쓴다.
-        _local_model = WhisperModel(settings.stt_local_model, device="cpu", compute_type="int8")
+        _local_model = WhisperModel(
+            settings.stt_local_model, device="cpu", compute_type="int8"
+        )
     return _local_model
 
 

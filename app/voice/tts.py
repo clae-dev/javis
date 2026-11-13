@@ -32,7 +32,9 @@ def _use_elevenlabs() -> bool:
     )
 
 
-async def _openai(text: str, voice: str, instructions: str | None, fmt: str) -> AsyncIterator[bytes]:
+async def _openai(
+    text: str, voice: str, instructions: str | None, fmt: str
+) -> AsyncIterator[bytes]:
     kwargs = {
         "model": settings.tts_model,
         "voice": voice,
@@ -43,7 +45,9 @@ async def _openai(text: str, voice: str, instructions: str | None, fmt: str) -> 
     if instructions and "gpt-4o" in settings.tts_model:
         kwargs["instructions"] = instructions
 
-    async with openai_client().audio.speech.with_streaming_response.create(**kwargs) as response:
+    async with openai_client().audio.speech.with_streaming_response.create(
+        **kwargs
+    ) as response:
         async for chunk in response.iter_bytes():
             yield chunk
 

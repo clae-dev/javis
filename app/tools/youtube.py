@@ -126,7 +126,11 @@ def _channel_uploads(channel: str, max_results: int) -> list[dict]:
     youtube = _service()
 
     # 핸들(@name)이든 채널명이든 검색으로 채널 하나를 고른다.
-    found = youtube.search().list(q=channel, part="snippet", type="channel", maxResults=1).execute()
+    found = (
+        youtube.search()
+        .list(q=channel, part="snippet", type="channel", maxResults=1)
+        .execute()
+    )
     items = found.get("items", [])
     if not items:
         return []
@@ -165,7 +169,9 @@ async def _call(fn, *args):
 
 
 @tool
-async def search_youtube(query: str, max_results: int = 5, order: str = "relevance") -> list[dict] | str:
+async def search_youtube(
+    query: str, max_results: int = 5, order: str = "relevance"
+) -> list[dict] | str:
     """유튜브에서 영상을 찾는다.
 
     Args:

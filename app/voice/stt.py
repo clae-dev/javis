@@ -47,7 +47,9 @@ async def _transcribe_cloud(audio: bytes, filename: str, language: str) -> str:
     return result.text
 
 
-async def transcribe(audio: bytes, filename: str = "audio.webm", language: str = "ko") -> str:
+async def transcribe(
+    audio: bytes, filename: str = "audio.webm", language: str = "ko"
+) -> str:
     """음성 바이트를 텍스트로 옮긴다.
 
     STT_ENGINE=local 이면 이 기계에서 직접 받아쓴다 — 차 안처럼 네트워크가 흔들리는 곳에서

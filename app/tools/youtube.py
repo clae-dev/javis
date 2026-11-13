@@ -201,7 +201,11 @@ async def get_video_stats(video: str) -> dict | str:
     result = await _call(_videos, [vid])
     if isinstance(result, str):
         return result
-    return result[0] if result else "그 영상을 찾지 못했습니다. 비공개이거나 삭제됐을 수 있습니다."
+    return (
+        result[0]
+        if result
+        else "그 영상을 찾지 못했습니다. 비공개이거나 삭제됐을 수 있습니다."
+    )
 
 
 @tool

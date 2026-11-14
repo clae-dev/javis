@@ -59,7 +59,9 @@ async def _elevenlabs(text: str, fmt: str) -> AsyncIterator[bytes]:
     headers = {"xi-api-key": settings.elevenlabs_api_key}
 
     async with httpx.AsyncClient(timeout=120) as client:
-        async with client.stream("POST", url, params=params, json=payload, headers=headers) as r:
+        async with client.stream(
+            "POST", url, params=params, json=payload, headers=headers
+        ) as r:
             if r.status_code != 200:
                 body = (await r.aread()).decode("utf-8", "replace")
                 raise RuntimeError(f"elevenlabs {r.status_code}: {body[:200]}")

@@ -18,7 +18,6 @@ from app.config import GOOGLE_SCOPES, settings  # noqa: E402
 SCOPES = GOOGLE_SCOPES
 
 
-
 def main() -> None:
     if not os.path.exists(settings.google_credentials_path):
         raise SystemExit(
@@ -26,7 +25,9 @@ def main() -> None:
             "Google Cloud Console에서 OAuth 데스크톱 클라이언트를 만들어 이 경로에 두세요."
         )
 
-    flow = InstalledAppFlow.from_client_secrets_file(settings.google_credentials_path, SCOPES)
+    flow = InstalledAppFlow.from_client_secrets_file(
+        settings.google_credentials_path, SCOPES
+    )
     creds = flow.run_local_server(port=0)
 
     os.makedirs(os.path.dirname(settings.google_token_path), exist_ok=True)

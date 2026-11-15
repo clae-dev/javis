@@ -53,7 +53,11 @@ async def test_notifications_are_parsed(shell):
     items = await android.list_android_notifications.ainvoke({})
     assert items == [
         {"app": "com.kakao.talk", "title": "김철수", "text": "내일 몇시에 봐요?"},
-        {"app": "com.samsung.android.messaging", "title": "010-1234-5678", "text": "인증번호 [123456]"},
+        {
+            "app": "com.samsung.android.messaging",
+            "title": "010-1234-5678",
+            "text": "인증번호 [123456]",
+        },
     ]
 
 
@@ -139,7 +143,9 @@ async def test_sms_composes_without_sending_by_default(shell, monkeypatch):
     calls, state = shell
     monkeypatch.setattr(android.settings, "android_sms_autosend", False)
 
-    result = await android.send_sms.ainvoke({"to": "010-1234-5678", "body": "지금 출발해"})
+    result = await android.send_sms.ainvoke(
+        {"to": "010-1234-5678", "body": "지금 출발해"}
+    )
     assert len(calls) == 1  # 작성만 하고 키 입력은 없다
     assert "smsto:01012345678" in calls[0]
     assert "눌러 주세요" in result

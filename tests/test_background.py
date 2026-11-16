@@ -138,7 +138,9 @@ async def test_success_is_recorded_and_announced(db, quiet, monkeypatch):
 
 async def test_finishing_one_task_leaves_the_others_alone(db, quiet, monkeypatch):
     """여러 건을 동시에 맡길 수 있다. 하나가 끝날 때 나머지를 덮으면 안 된다."""
-    db[99] = _Row(id=99, request="다른 일", status="running", result="", finished_at=None)
+    db[99] = _Row(
+        id=99, request="다른 일", status="running", result="", finished_at=None
+    )
 
     async def ok(prompt, *, thread_prefix, timeout):
         return Outcome("끝", "", ok=True)

@@ -134,7 +134,9 @@ def vault(tmp_path, monkeypatch):
     (tmp_path / "표.csv").write_text("a,b", encoding="utf-8")
     (tmp_path / ".숨김.md").write_text("내용", encoding="utf-8")
     (tmp_path / ".obsidian" / "workspace.md").write_text("설정", encoding="utf-8")
-    (tmp_path / "node_modules" / "pkg" / "README.md").write_text("남의 것", encoding="utf-8")
+    (tmp_path / "node_modules" / "pkg" / "README.md").write_text(
+        "남의 것", encoding="utf-8"
+    )
 
     monkeypatch.setattr(indexer.settings, "notes_path", str(tmp_path))
     return tmp_path

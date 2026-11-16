@@ -131,4 +131,6 @@ async def test_page_is_closed_when_the_loop_ends(feed):
     await asyncio.gather(task, return_exceptions=True)
 
     assert page.closed
-    assert any(m.get("state") == "browser_off" for m in sent), "화면을 내리라고 알려야 한다"
+    assert any(m.get("state") == "browser_off" for m in sent), (
+        "화면을 내리라고 알려야 한다"
+    )

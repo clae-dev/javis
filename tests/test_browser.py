@@ -25,7 +25,9 @@ def test_non_http_urls_are_refused(url):
     assert browser._check_url(url) is not None
 
 
-@pytest.mark.parametrize("url", ["https://example.com", "http://192.168.0.5:8080/a?b=1"])
+@pytest.mark.parametrize(
+    "url", ["https://example.com", "http://192.168.0.5:8080/a?b=1"]
+)
 def test_http_urls_pass(url):
     assert browser._check_url(url) is None
 
@@ -51,7 +53,9 @@ async def test_extract_requires_selector(monkeypatch):
         raise AssertionError("브라우저를 띄우면 안 된다")
 
     monkeypatch.setattr(browser, "_browser", explode)
-    result = await browser.browse_extract.ainvoke({"url": "https://example.com", "selector": " "})
+    result = await browser.browse_extract.ainvoke(
+        {"url": "https://example.com", "selector": " "}
+    )
     assert "선택자" in result
 
 

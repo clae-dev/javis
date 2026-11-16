@@ -92,7 +92,9 @@ def test_podcast_serves_a_file(client, tmp_path, monkeypatch):
     assert res.content == b"ID3audio"
 
 
-@pytest.mark.parametrize("name", ["../../.env", "..%2F.env", "sub/x.mp3", "노트.md", "없음.mp3"])
+@pytest.mark.parametrize(
+    "name", ["../../.env", "..%2F.env", "sub/x.mp3", "노트.md", "없음.mp3"]
+)
 def test_podcast_refuses_anything_but_its_own_mp3(client, tmp_path, monkeypatch, name):
     """파일명은 URL 로 들어온다. 디렉터리를 빠져나가거나 다른 파일을 집으면 안 된다."""
     monkeypatch.setattr(settings, "podcasts_path", str(tmp_path))

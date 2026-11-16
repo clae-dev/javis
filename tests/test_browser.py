@@ -64,7 +64,9 @@ async def test_act_requires_actions(monkeypatch):
         raise AssertionError("브라우저를 띄우면 안 된다")
 
     monkeypatch.setattr(browser, "_browser", explode)
-    result = await browser.browser_act.ainvoke({"url": "https://example.com", "actions": []})
+    result = await browser.browser_act.ainvoke(
+        {"url": "https://example.com", "actions": []}
+    )
     assert "동작이 없" in result
 
 

@@ -44,7 +44,13 @@ def test_frontmatter_is_stripped():
 
 def test_sections_split_on_headings():
     headings = [c.heading for c in chunk_markdown(NOTE)]
-    assert headings == ["", "7월 회고", "7월 회고 > 잘한 것", "7월 회고 > 아쉬운 것", "8월 계획"]
+    assert headings == [
+        "",
+        "7월 회고",
+        "7월 회고 > 잘한 것",
+        "7월 회고 > 아쉬운 것",
+        "8월 계획",
+    ]
 
 
 def test_heading_path_is_a_breadcrumb():

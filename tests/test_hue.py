@@ -127,7 +127,9 @@ async def test_color_implies_on(captured):
 
 
 async def test_unknown_color_does_not_touch_bridge(captured):
-    result = await hue.set_hue_light.ainvoke({"name": "거실 스탠드", "color": "형광연두"})
+    result = await hue.set_hue_light.ainvoke(
+        {"name": "거실 스탠드", "color": "형광연두"}
+    )
     assert captured == []
     assert "형광연두" in result
 

@@ -24,10 +24,7 @@ def energy() -> dict[str, float]:
     text = HUD_JS.read_text(encoding="utf-8")
     m = re.search(r"const ENERGY = \{([^}]*)\}", text)
     assert m, "hud.js 에서 ENERGY 를 찾지 못했다"
-    return {
-        k: float(v)
-        for k, v in re.findall(r"(\w+)\s*:\s*([\d.]+)", m.group(1))
-    }
+    return {k: float(v) for k, v in re.findall(r"(\w+)\s*:\s*([\d.]+)", m.group(1))}
 
 
 def test_every_state_has_a_baseline(energy):

@@ -77,7 +77,7 @@ async def test_a_failed_write_does_not_wedge_the_queue(writes, monkeypatch):
 
     monkeypatch.setattr(audit, "async_session", _Broken)
     await audit.record("tool", "get_time")
-    await audit.flush()   # 못 써도 여기서 멈추지 않는다
+    await audit.flush()  # 못 써도 여기서 멈추지 않는다
     assert not writes
 
     monkeypatch.setattr(audit, "async_session", _session_class(writes))

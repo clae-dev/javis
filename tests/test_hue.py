@@ -8,9 +8,30 @@ import pytest
 from app.tools import hue
 
 TARGETS = [
-    {"kind": "light", "id": "l1", "name": "거실 스탠드", "on": True, "brightness": 80, "color": True},
-    {"kind": "light", "id": "l2", "name": "안방 전등", "on": False, "brightness": 0, "color": False},
-    {"kind": "room", "id": "g1", "name": "거실", "on": None, "brightness": None, "color": True},
+    {
+        "kind": "light",
+        "id": "l1",
+        "name": "거실 스탠드",
+        "on": True,
+        "brightness": 80,
+        "color": True,
+    },
+    {
+        "kind": "light",
+        "id": "l2",
+        "name": "안방 전등",
+        "on": False,
+        "brightness": 0,
+        "color": False,
+    },
+    {
+        "kind": "room",
+        "id": "g1",
+        "name": "거실",
+        "on": None,
+        "brightness": None,
+        "color": True,
+    },
 ]
 
 

@@ -49,7 +49,9 @@ async def test_memory_is_the_last_resort(tmp_path, monkeypatch):
     # 파일을 폴더처럼 쓰게 만들어 sqlite 준비를 실패시킨다
     blocker = tmp_path / "파일"
     blocker.write_text("x", encoding="utf-8")
-    monkeypatch.setattr(graph.settings, "checkpoint_sqlite_path", str(blocker / "ckpt.sqlite"))
+    monkeypatch.setattr(
+        graph.settings, "checkpoint_sqlite_path", str(blocker / "ckpt.sqlite")
+    )
 
     async with AsyncExitStack() as stack:
         assert isinstance(await make_checkpointer(stack), MemorySaver)

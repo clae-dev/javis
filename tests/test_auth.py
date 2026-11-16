@@ -50,12 +50,18 @@ def test_rest_rejects_wrong_token(client):
 
 
 def test_rest_accepts_header_token(client):
-    res = client.post("/hud/event", json={"state": "idle"}, headers={"X-Javis-Token": TOKEN})
+    res = client.post(
+        "/hud/event", json={"state": "idle"}, headers={"X-Javis-Token": TOKEN}
+    )
     assert res.status_code == 200
 
 
 def test_rest_accepts_bearer_token(client):
-    res = client.post("/hud/event", json={"state": "idle"}, headers={"Authorization": f"Bearer {TOKEN}"})
+    res = client.post(
+        "/hud/event",
+        json={"state": "idle"},
+        headers={"Authorization": f"Bearer {TOKEN}"},
+    )
     assert res.status_code == 200
 
 

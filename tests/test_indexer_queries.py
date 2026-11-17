@@ -68,7 +68,9 @@ class _FakeEmbeddings:
 @pytest.fixture
 def vault(tmp_path, monkeypatch):
     for i in range(8):
-        (tmp_path / f"노트{i}.md").write_text(f"# 제목{i}\n\n내용{i}\n", encoding="utf-8")
+        (tmp_path / f"노트{i}.md").write_text(
+            f"# 제목{i}\n\n내용{i}\n", encoding="utf-8"
+        )
     monkeypatch.setattr(indexer.settings, "notes_path", str(tmp_path))
     return tmp_path
 

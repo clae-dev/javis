@@ -82,7 +82,9 @@ def wired(vault, monkeypatch):
         (
             path.relative_to(vault).as_posix(),
             path.stat().st_mtime,
-            hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest(),
+            hashlib.sha256(
+                path.read_text(encoding="utf-8").encode("utf-8")
+            ).hexdigest(),
         )
         for path in indexer._walk(vault)
     ]

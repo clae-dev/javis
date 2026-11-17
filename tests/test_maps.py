@@ -75,7 +75,12 @@ def test_distance_reads_naturally(meters, expected):
 
 @pytest.mark.parametrize(
     "spoken,expected",
-    [("추천", "RECOMMEND"), ("빠른", "TIME"), ("최단거리", "DISTANCE"), ("아무말", "RECOMMEND")],
+    [
+        ("추천", "RECOMMEND"),
+        ("빠른", "TIME"),
+        ("최단거리", "DISTANCE"),
+        ("아무말", "RECOMMEND"),
+    ],
 )
 def test_priority_accepts_korean(kakao, spoken, expected):
     assert maps._PRIORITY.get(spoken, "RECOMMEND") == expected

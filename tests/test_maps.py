@@ -186,7 +186,9 @@ async def test_failed_route_reports_the_reason(kakao, monkeypatch):
         }, None
 
     monkeypatch.setattr(maps, "_get", fail)
-    result = await maps.get_directions.ainvoke({"destination": "옆집", "origin": "우리집"})
+    result = await maps.get_directions.ainvoke(
+        {"destination": "옆집", "origin": "우리집"}
+    )
     assert "너무 가까움" in result
 
 

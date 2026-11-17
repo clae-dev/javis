@@ -66,7 +66,9 @@ def test_duration_reads_naturally(seconds, expected):
     assert maps._minutes(seconds) == expected
 
 
-@pytest.mark.parametrize("meters,expected", [(800, "800m"), (1000, "1.0km"), (12300, "12.3km")])
+@pytest.mark.parametrize(
+    "meters,expected", [(800, "800m"), (1000, "1.0km"), (12300, "12.3km")]
+)
 def test_distance_reads_naturally(meters, expected):
     assert maps._km(meters) == expected
 

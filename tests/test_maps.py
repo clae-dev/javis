@@ -153,7 +153,9 @@ async def test_directions_summarize_each_route(kakao):
 
 
 async def test_directions_omit_zero_toll(kakao):
-    result = await maps.get_directions.ainvoke({"destination": "제주공항", "origin": "제주시청"})
+    result = await maps.get_directions.ainvoke(
+        {"destination": "제주공항", "origin": "제주시청"}
+    )
     second = [line for line in result.splitlines() if "25분" in line][0]
     assert "통행료" not in second
 

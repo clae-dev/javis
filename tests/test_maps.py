@@ -161,7 +161,9 @@ async def test_directions_omit_zero_toll(kakao):
 
 
 async def test_directions_include_a_phone_link(kakao):
-    result = await maps.get_directions.ainvoke({"destination": "제주공항", "origin": "제주시청"})
+    result = await maps.get_directions.ainvoke(
+        {"destination": "제주공항", "origin": "제주시청"}
+    )
     # 카카오 링크는 위도,경도 순이다. 뒤집으면 엉뚱한 곳으로 안내한다.
     assert "https://map.kakao.com/link/to/제주국제공항,33.5070,126.4930" in result
 

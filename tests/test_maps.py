@@ -179,7 +179,11 @@ async def test_failed_route_reports_the_reason(kakao, monkeypatch):
     async def fail(url, params):
         if url == maps.SEARCH_URL:
             return PLACE, None
-        return {"routes": [{"result_code": 104, "result_msg": "출발지와 도착지가 너무 가까움"}]}, None
+        return {
+            "routes": [
+                {"result_code": 104, "result_msg": "출발지와 도착지가 너무 가까움"}
+            ]
+        }, None
 
     monkeypatch.setattr(maps, "_get", fail)
     result = await maps.get_directions.ainvoke({"destination": "옆집", "origin": "우리집"})

@@ -25,7 +25,11 @@ ROUTE = {
     "routes": [
         {
             "result_code": 0,
-            "summary": {"distance": 12300, "duration": 1320, "fare": {"toll": 1800, "taxi": 15000}},
+            "summary": {
+                "distance": 12300,
+                "duration": 1320,
+                "fare": {"toll": 1800, "taxi": 15000},
+            },
         },
         {
             "result_code": 0,

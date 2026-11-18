@@ -13,7 +13,9 @@ from app.tools import notes
 def vault(tmp_path, monkeypatch):
     root = tmp_path / "vault"
     (root / "회고").mkdir(parents=True)
-    (root / "회고" / "7월.md").write_text("# 7월\n\n카이트서핑을 갔다.\n", encoding="utf-8")
+    (root / "회고" / "7월.md").write_text(
+        "# 7월\n\n카이트서핑을 갔다.\n", encoding="utf-8"
+    )
 
     # 폴더 밖에 두는 미끼 — 여기에 닿으면 안 된다.
     (tmp_path / "비밀.md").write_text("건드리면 안 되는 파일", encoding="utf-8")

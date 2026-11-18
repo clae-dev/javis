@@ -31,7 +31,9 @@ def _clock(text: str):
 def test_stable_part_is_byte_identical_across_turns():
     """상태가 다 달라도 고정 구간은 똑같아야 한다."""
     a = build_system_prompt(_turn(mood="신남", retrieved_context=["기억 A"]))
-    b = build_system_prompt(_turn(mood="지침", mode="drive", retrieved_context=["기억 B"]))
+    b = build_system_prompt(
+        _turn(mood="지침", mode="drive", retrieved_context=["기억 B"])
+    )
 
     stable = prompts._stable("창래")
     assert a.startswith(stable)

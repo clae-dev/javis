@@ -180,7 +180,9 @@ async def test_narrate_writes_an_mp3(vault, tmp_path, monkeypatch):
     monkeypatch.setattr(notes.settings, "openai_api_key", "test-key")
 
     async def hits(query, top_k):
-        return [{"note": "회고/7월.md", "section": "7월", "content": "카이트서핑을 갔다."}]
+        return [
+            {"note": "회고/7월.md", "section": "7월", "content": "카이트서핑을 갔다."}
+        ]
 
     class _Reply:
         content = "7월에는 카이트서핑을 자주 갔습니다."

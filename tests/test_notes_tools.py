@@ -94,7 +94,9 @@ async def test_read_note_truncates_huge_files(vault):
 
 
 async def test_append_creates_a_new_note(vault):
-    result = await notes.append_note.ainvoke({"path": "메모/새것.md", "content": "첫 줄"})
+    result = await notes.append_note.ainvoke(
+        {"path": "메모/새것.md", "content": "첫 줄"}
+    )
     written = (vault / "메모" / "새것.md").read_text(encoding="utf-8")
 
     assert "새 노트를 만들었습니다" in result

@@ -128,7 +128,9 @@ async def test_append_refuses_escape(vault):
 
 
 async def test_append_refuses_empty_content(vault):
-    assert "비어" in await notes.append_note.ainvoke({"path": "메모/x.md", "content": "  "})
+    assert "비어" in await notes.append_note.ainvoke(
+        {"path": "메모/x.md", "content": "  "}
+    )
 
 
 # --- 검색 ---

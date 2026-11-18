@@ -199,6 +199,8 @@ async def test_unknown_destination_stops_before_routing(kakao, monkeypatch):
         return {"documents": []}, None
 
     monkeypatch.setattr(maps, "_get", no_place)
-    result = await maps.get_directions.ainvoke({"destination": "없는곳", "origin": "제주시청"})
+    result = await maps.get_directions.ainvoke(
+        {"destination": "없는곳", "origin": "제주시청"}
+    )
     assert "찾지 못했" in result
     assert all(url != maps.DIRECTIONS_URL for url, _ in calls)

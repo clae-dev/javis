@@ -138,7 +138,9 @@ async def test_append_refuses_empty_content(vault):
 
 async def test_search_without_vault_returns_hint(monkeypatch):
     monkeypatch.setattr(notes.settings, "notes_path", "")
-    assert await notes.search_notes.ainvoke({"query": "회고"}) == notes.indexer.SETUP_HINT
+    assert (
+        await notes.search_notes.ainvoke({"query": "회고"}) == notes.indexer.SETUP_HINT
+    )
 
 
 async def test_search_reports_empty_result(vault, monkeypatch):

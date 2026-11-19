@@ -21,7 +21,10 @@ def _ai_with_tool(name: str = "search_notes") -> AIMessage:
 
 
 def test_short_acknowledgement_is_skipped():
-    turn = [HumanMessage(content="고마워"), AIMessage(content="네, 도움이 됐다니 다행이에요.")]
+    turn = [
+        HumanMessage(content="고마워"),
+        AIMessage(content="네, 도움이 됐다니 다행이에요."),
+    ]
     assert not _worth_reflecting(turn)
 
 

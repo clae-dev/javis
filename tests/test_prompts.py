@@ -66,7 +66,12 @@ def test_volatile_values_land_after_the_stable_part():
     )
     head = len(prompts._stable("창래"))
 
-    for marker in ("[지금 시각]", "지치고 스트레스 받음", "[지금 운전 중]", "카이트서핑을 좋아한다"):
+    for marker in (
+        "[지금 시각]",
+        "지치고 스트레스 받음",
+        "[지금 운전 중]",
+        "카이트서핑을 좋아한다",
+    ):
         assert prompt.index(marker) >= head, marker
 
 

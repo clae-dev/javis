@@ -58,7 +58,11 @@ def test_clock_change_does_not_shrink_the_cacheable_prefix():
 
 def test_volatile_values_land_after_the_stable_part():
     prompt = build_system_prompt(
-        _turn(mood="지치고 스트레스 받음", mode="drive", retrieved_context=["카이트서핑을 좋아한다"])
+        _turn(
+            mood="지치고 스트레스 받음",
+            mode="drive",
+            retrieved_context=["카이트서핑을 좋아한다"],
+        )
     )
     head = len(prompts._stable("창래"))
 

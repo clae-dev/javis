@@ -9,7 +9,9 @@ from app import scheduler
 from app.tools import schedules
 
 
-@pytest.mark.parametrize("cron", ["0 8 * * *", "*/15 * * * *", "0 9 * * 1-5", "30 6 1 * *"])
+@pytest.mark.parametrize(
+    "cron", ["0 8 * * *", "*/15 * * * *", "0 9 * * 1-5", "30 6 1 * *"]
+)
 def test_valid_cron_passes(cron):
     assert scheduler.validate_cron(cron) is None
 

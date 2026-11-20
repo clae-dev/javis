@@ -40,7 +40,7 @@ def _tone(hz: float, seconds: float = 1.0, amp: float = 0.5):
 
 def test_silence_is_flat(daemon):
     env = np.array(daemon._envelope(np.zeros(SR, dtype=np.float32), SR))
-    assert env.shape[1] == 4          # [세기, 저, 중, 고]
+    assert env.shape[1] == 4  # [세기, 저, 중, 고]
     assert env.max() == 0.0
 
 

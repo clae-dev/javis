@@ -27,7 +27,9 @@ def test_presets_are_all_valid_cron():
         assert scheduler.validate_cron(cron) is None, f"{label} → {cron}"
 
 
-@pytest.mark.parametrize("name", ["아침 매물 확인", "daily-report", "주간_요약", "a" * 64])
+@pytest.mark.parametrize(
+    "name", ["아침 매물 확인", "daily-report", "주간_요약", "a" * 64]
+)
 def test_reasonable_names_pass(name):
     assert schedules._NAME_OK.match(name)
 

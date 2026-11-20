@@ -41,7 +41,9 @@ def test_duration_is_readable(iso, expected):
 
 async def test_setup_hint_without_api_key(monkeypatch):
     monkeypatch.setattr(youtube.settings, "youtube_api_key", "")
-    assert await youtube.search_youtube.ainvoke({"query": "자비스"}) == youtube.SETUP_HINT
+    assert (
+        await youtube.search_youtube.ainvoke({"query": "자비스"}) == youtube.SETUP_HINT
+    )
 
 
 async def test_bad_url_is_rejected_before_calling_api(monkeypatch):

@@ -110,7 +110,7 @@ def test_level_slot_keeps_only_the_newest(daemon):
     jarvis.hud_level(0.1, 0.0)
     jarvis.hud_level(0.9, 1.0)
 
-    assert jarvis._level_slot == (0.9, 1.0)   # 마지막 것만 남는다
+    assert jarvis._level_slot == (0.9, 1.0)  # 마지막 것만 남는다
     assert jarvis._level_wake.is_set()
 
 

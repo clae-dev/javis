@@ -11,7 +11,9 @@ from pathlib import Path
 import pytest
 
 np = pytest.importorskip("numpy")
-pytest.importorskip("sounddevice", reason="음성 데몬은 sounddevice 가 있어야 불러올 수 있다")
+pytest.importorskip(
+    "sounddevice", reason="음성 데몬은 sounddevice 가 있어야 불러올 수 있다"
+)
 pytest.importorskip("vosk")
 
 _PATH = Path(__file__).resolve().parents[1] / "voice_client" / "jarvis_voice.py"

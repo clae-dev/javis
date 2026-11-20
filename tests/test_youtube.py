@@ -66,5 +66,7 @@ async def test_order_falls_back_to_relevance(monkeypatch):
         return [{"title": "t"}]
 
     monkeypatch.setattr(youtube, "_search", fake_search)
-    await youtube.search_youtube.ainvoke({"query": "q", "max_results": 99, "order": "이상한값"})
+    await youtube.search_youtube.ainvoke(
+        {"query": "q", "max_results": 99, "order": "이상한값"}
+    )
     assert seen == {"query": "q", "max_results": 25, "order": "relevance"}

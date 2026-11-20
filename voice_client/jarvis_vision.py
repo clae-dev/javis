@@ -144,7 +144,9 @@ class FaceEngine:
         self.detector = cv2.FaceDetectorYN.create(
             str(ensure_model("detector")), "", (320, 320), DETECT_SCORE, 0.3, 5000
         )
-        self.recognizer = cv2.FaceRecognizerSF.create(str(ensure_model("recognizer")), "")
+        self.recognizer = cv2.FaceRecognizerSF.create(
+            str(ensure_model("recognizer")), ""
+        )
         self.known: list[tuple[str, np.ndarray]] = []
         self._size: tuple[int, int] | None = None
 

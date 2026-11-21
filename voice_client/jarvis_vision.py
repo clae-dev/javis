@@ -153,7 +153,9 @@ class FaceEngine:
     def load_known(self) -> str:
         """등록된 얼굴을 서버에서 받아 온다. 임베딩만 오고 사진은 오지 않는다."""
         try:
-            res = requests.get(f"{BACKEND}/vision/faces", headers=AUTH_HEADERS, timeout=10)
+            res = requests.get(
+                f"{BACKEND}/vision/faces", headers=AUTH_HEADERS, timeout=10
+            )
             res.raise_for_status()
             rows = res.json()
         except Exception as exc:

@@ -239,7 +239,9 @@ def _mediapipe_tasks():
     return (
         importlib.import_module("mediapipe.tasks.python.vision.hand_landmarker"),
         importlib.import_module("mediapipe.tasks.python.core.base_options"),
-        importlib.import_module("mediapipe.tasks.python.vision.core.vision_task_running_mode"),
+        importlib.import_module(
+            "mediapipe.tasks.python.vision.core.vision_task_running_mode"
+        ),
     )
 
 

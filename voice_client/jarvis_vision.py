@@ -417,7 +417,9 @@ class VisionDaemon:
         with self.frame_lock:
             frame = None if self.frame is None else self.frame.copy()
         if frame is None:
-            self.send({"type": "error", "message": "카메라에서 아직 화면을 받지 못했습니다."})
+            self.send(
+                {"type": "error", "message": "카메라에서 아직 화면을 받지 못했습니다."}
+            )
             return
 
         ok, buf = cv2.imencode(".jpg", frame, [int(cv2.IMWRITE_JPEG_QUALITY), JPEG_QUALITY])

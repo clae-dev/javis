@@ -333,7 +333,10 @@ class GestureEngine:
         while self.samples and self.samples[0][0] < cutoff:
             self.samples.popleft()
 
-        if len(self.samples) < self.MIN_SAMPLES or now - self.last_fired < self.COOLDOWN:
+        if (
+            len(self.samples) < self.MIN_SAMPLES
+            or now - self.last_fired < self.COOLDOWN
+        ):
             return None
 
         first, last = self.samples[0], self.samples[-1]

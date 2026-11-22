@@ -422,7 +422,9 @@ class VisionDaemon:
             )
             return
 
-        ok, buf = cv2.imencode(".jpg", frame, [int(cv2.IMWRITE_JPEG_QUALITY), JPEG_QUALITY])
+        ok, buf = cv2.imencode(
+            ".jpg", frame, [int(cv2.IMWRITE_JPEG_QUALITY), JPEG_QUALITY]
+        )
         if not ok:
             self.send({"type": "error", "message": "화면을 인코딩하지 못했습니다."})
             return

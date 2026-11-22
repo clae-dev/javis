@@ -428,7 +428,9 @@ class VisionDaemon:
         if not ok:
             self.send({"type": "error", "message": "화면을 인코딩하지 못했습니다."})
             return
-        self.send({"type": "frame", "image": base64.b64encode(buf.tobytes()).decode("ascii")})
+        self.send(
+            {"type": "frame", "image": base64.b64encode(buf.tobytes()).decode("ascii")}
+        )
 
     # --- 카메라 ---
 

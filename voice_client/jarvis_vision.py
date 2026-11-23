@@ -530,7 +530,10 @@ class VisionDaemon:
             lines.append(", ".join(self.last_state[0]) or "(모르는 얼굴)")
         if self.gestures:
             hands = len(self.gestures.last_marks)
-            lines.append(f"hands {hands}" + (f" | {self.last_gesture}" if self.last_gesture else ""))
+            lines.append(
+                f"hands {hands}"
+                + (f" | {self.last_gesture}" if self.last_gesture else "")
+            )
         for i, line in enumerate(lines):
             cv2.putText(
                 shown, line, (12, 32 + i * 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 220, 255), 2

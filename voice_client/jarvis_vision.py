@@ -616,7 +616,9 @@ def enroll(name: str, relation: str, samples: int = 12) -> int:
         print("카메라를 열지 못했습니다.")
         return 1
 
-    print(f"'{name}' 등록을 시작합니다. 카메라를 보고 고개를 천천히 좌우로 움직여 주세요.")
+    print(
+        f"'{name}' 등록을 시작합니다. 카메라를 보고 고개를 천천히 좌우로 움직여 주세요."
+    )
     collected: list[np.ndarray] = []
     try:
         deadline = time.time() + 30

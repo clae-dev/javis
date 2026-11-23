@@ -437,7 +437,9 @@ class VisionDaemon:
     def _camera_loop(self) -> None:
         cap = _open_camera()
         if cap is None:
-            print("카메라를 열지 못했습니다. JAVIS_CAMERA 로 다른 번호를 지정해 보세요.")
+            print(
+                "카메라를 열지 못했습니다. JAVIS_CAMERA 로 다른 번호를 지정해 보세요."
+            )
             self.running = False
             return
 

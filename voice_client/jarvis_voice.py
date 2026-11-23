@@ -59,8 +59,8 @@ _WS_BASE = BACKEND.replace("https", "wss").replace("http", "ws")
 WS_URL = _WS_BASE + "/ws/chat?thread_id=voice"
 # 능동 알림만 듣는 별도 연결. 대화 소켓은 턴 사이에 아무도 읽지 않아서 알림이 갇힌다.
 WS_URL_NOTIFY = _WS_BASE + "/ws/chat?thread_id=voice-notify"
-NOTIFY_TIMEOUT = 60          # recv 타임아웃(초). 지나면 연결 확인만 하고 다시 듣는다.
-NOTIFY_WAIT_MAX = 120        # 대화가 끝나기를 이만큼(초) 기다렸다가 포기한다.
+NOTIFY_TIMEOUT = 60  # recv 타임아웃(초). 지나면 연결 확인만 하고 다시 듣는다.
+NOTIFY_WAIT_MAX = 120  # 대화가 끝나기를 이만큼(초) 기다렸다가 포기한다.
 
 # 백엔드에 JAVIS_TOKEN 이 설정돼 있으면 같은 값을 여기도 넣는다. 비어 있으면 인증 없음.
 TOKEN = os.environ.get("JAVIS_TOKEN", "").strip()

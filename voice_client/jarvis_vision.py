@@ -497,7 +497,10 @@ class VisionDaemon:
         self.last_sent = time.time()
         self.send({"type": "faces", "names": names, "unknown": unknown})
         if changed and names:
-            print(f"보임: {', '.join(names)}" + (f" (+모르는 사람 {unknown})" if unknown else ""))
+            print(
+                f"보임: {', '.join(names)}"
+                + (f" (+모르는 사람 {unknown})" if unknown else "")
+            )
 
     def _draw(self, frame) -> bool:
         """--test 용 미리보기. 창을 닫거나 q 를 누르면 False.

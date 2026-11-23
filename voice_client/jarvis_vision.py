@@ -519,7 +519,9 @@ class VisionDaemon:
             for hand in self.gestures.last_marks:
                 points = [(int(p.x * width), int(p.y * height)) for p in hand]
                 for link in self.gestures.connections:
-                    cv2.line(shown, points[link.start], points[link.end], (0, 255, 0), 2)
+                    cv2.line(
+                        shown, points[link.start], points[link.end], (0, 255, 0), 2
+                    )
                 for point in points:
                     cv2.circle(shown, point, 4, (0, 255, 0), -1)
 

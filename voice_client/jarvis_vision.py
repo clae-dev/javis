@@ -682,7 +682,9 @@ def list_faces() -> int:
 
 def forget_face(name: str) -> int:
     try:
-        res = requests.delete(f"{BACKEND}/vision/face/{name}", headers=AUTH_HEADERS, timeout=10)
+        res = requests.delete(
+            f"{BACKEND}/vision/face/{name}", headers=AUTH_HEADERS, timeout=10
+        )
         res.raise_for_status()
     except Exception as exc:
         print(f"삭제 실패: {exc}")

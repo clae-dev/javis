@@ -673,7 +673,10 @@ def list_faces() -> int:
         print("등록된 얼굴이 없습니다.")
         return 0
     for row in rows:
-        print(f"- {row['name']}" + (f" ({row['relation']})" if row.get("relation") else ""))
+        print(
+            f"- {row['name']}"
+            + (f" ({row['relation']})" if row.get("relation") else "")
+        )
     return 0
 
 

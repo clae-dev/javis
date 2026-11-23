@@ -536,7 +536,13 @@ class VisionDaemon:
             )
         for i, line in enumerate(lines):
             cv2.putText(
-                shown, line, (12, 32 + i * 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 220, 255), 2
+                shown,
+                line,
+                (12, 32 + i * 30),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.8,
+                (0, 220, 255),
+                2,
             )
 
         cv2.imshow("javis vision", shown)

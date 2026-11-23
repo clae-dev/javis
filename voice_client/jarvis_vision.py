@@ -594,7 +594,9 @@ class VisionDaemon:
 
 def _open_camera():
     # 윈도우 기본 백엔드(MSMF)는 첫 프레임까지 몇 초씩 걸리는 경우가 있다. DSHOW 가 빠르다.
-    backends = [cv2.CAP_DSHOW, cv2.CAP_ANY] if sys.platform == "win32" else [cv2.CAP_ANY]
+    backends = (
+        [cv2.CAP_DSHOW, cv2.CAP_ANY] if sys.platform == "win32" else [cv2.CAP_ANY]
+    )
     for backend in backends:
         cap = cv2.VideoCapture(CAMERA_INDEX, backend)
         if cap.isOpened():

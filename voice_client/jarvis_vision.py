@@ -700,7 +700,9 @@ def main() -> int:
 
     parser = argparse.ArgumentParser(description="자비스 비전 데몬")
     parser.add_argument("--test", action="store_true", help="미리보기 창을 띄운다")
-    parser.add_argument("--control", action="store_true", help="제스처로 미디어 키를 누른다")
+    parser.add_argument(
+        "--control", action="store_true", help="제스처로 미디어 키를 누른다"
+    )
     parser.add_argument("--enroll", metavar="이름", help="얼굴을 등록한다")
     parser.add_argument("--relation", default="", help="--enroll 과 함께. 예: 본인, 아들")
     parser.add_argument("--list", action="store_true", help="등록된 얼굴 목록")

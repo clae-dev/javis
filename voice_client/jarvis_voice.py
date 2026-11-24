@@ -198,9 +198,7 @@ def ensure_model() -> str:
 # 파이썬 패키지(silero-vad)는 torch 를 끌어온다(윈도우 CPU 빌드 ~2GB). ONNX 모델
 # 하나(2.3MB)를 onnxruntime 으로 직접 돌리면 그럴 필요가 없다 — onnxruntime 은
 # openWakeWord 가 이미 가져다 놨다.
-VAD_MODEL_URL = (
-    "https://github.com/snakers4/silero-vad/raw/master/src/silero_vad/data/silero_vad.onnx"
-)
+VAD_MODEL_URL = "https://github.com/snakers4/silero-vad/raw/master/src/silero_vad/data/silero_vad.onnx"
 VAD_MODEL_PATH = MODEL_DIR / "silero_vad.onnx"
 
 VAD_ENABLE = os.environ.get("JAVIS_VAD", "1") != "0"

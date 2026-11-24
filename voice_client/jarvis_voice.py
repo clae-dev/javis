@@ -108,7 +108,9 @@ WAKE_ACKS = ["네?", "네, 말씀하세요.", "응? 불렀어요?"]
 # 'hey_jarvis' 사전학습 모델 내장 → "헤이 자비스 / hey jarvis"로 부른다.
 OWW_ENABLE = os.environ.get("JAVIS_OWW", "1") != "0"
 OWW_MODEL = os.environ.get("JAVIS_OWW_MODEL", "hey_jarvis")
-OWW_THRESHOLD = float(os.environ.get("JAVIS_OWW_THRESHOLD", "0.5"))  # 0~1, 높을수록 엄격
+OWW_THRESHOLD = float(
+    os.environ.get("JAVIS_OWW_THRESHOLD", "0.5")
+)  # 0~1, 높을수록 엄격
 
 # 답변이 끝난 뒤 이만큼(초)은 깨우지 않고 바로 이어 말할 수 있다. 0 이면 매번 다시 불러야 한다.
 CONV_TIMEOUT = float(os.environ.get("JAVIS_CONV_TIMEOUT", "10"))

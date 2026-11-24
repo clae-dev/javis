@@ -205,8 +205,10 @@ VAD_ENABLE = os.environ.get("JAVIS_VAD", "1") != "0"
 # 이 확률 이상이면 사람이 말하는 중으로 본다.
 VAD_THRESHOLD = float(os.environ.get("JAVIS_VAD_THRESHOLD", "0.5"))
 
-_VAD_CHUNK = 512      # v5 는 16kHz 에서 이 크기로만 판정한다
-_VAD_CONTEXT = 64     # 직전 청크 꼬리를 앞에 붙여 넣어야 한다(576 샘플). 없으면 전부 0 이 나온다.
+_VAD_CHUNK = 512  # v5 는 16kHz 에서 이 크기로만 판정한다
+_VAD_CONTEXT = (
+    64  # 직전 청크 꼬리를 앞에 붙여 넣어야 한다(576 샘플). 없으면 전부 0 이 나온다.
+)
 
 
 def ensure_vad_model() -> Path | None:

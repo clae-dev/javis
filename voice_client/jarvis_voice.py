@@ -97,8 +97,8 @@ CLAP_GAP_MAX = float(
 # 발화 종료 감지: 말한 뒤 이만큼(초) 인식이 안 자라면 끝난 걸로 본다.
 END_SILENCE = float(os.environ.get("JAVIS_END_SILENCE", "0.6"))
 # 첫 답변 덩어리는 문장 끝을 안 기다리고 절 경계/최소 길이에서 일찍 말한다.
-FIRST_MIN = int(os.environ.get("JAVIS_FIRST_MIN", "4"))    # 첫 덩어리 최소 글자
-FIRST_MAX = int(os.environ.get("JAVIS_FIRST_MAX", "20"))   # 절 구분자 없을 때 강제 끊기
+FIRST_MIN = int(os.environ.get("JAVIS_FIRST_MIN", "4"))  # 첫 덩어리 최소 글자
+FIRST_MAX = int(os.environ.get("JAVIS_FIRST_MAX", "20"))  # 절 구분자 없을 때 강제 끊기
 
 # 깨움 응답 후보. 시작 시 미리 합성해 두고 즉시 재생한다.
 WAKE_ACKS = ["네?", "네, 말씀하세요.", "응? 불렀어요?"]

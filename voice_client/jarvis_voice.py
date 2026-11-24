@@ -81,10 +81,18 @@ OUTPUT_HINT = os.environ.get("JAVIS_OUTPUT", "")
 # 박수 두 번 깨우기. '자비스' 음성 호출과 별개로 같이 동작한다.
 # 오작동(TV·웃음 등)이 잦으면 PEAK/RATIO 를 올리고, 잘 안 깨면 내린다.
 CLAP_ENABLE = os.environ.get("JAVIS_CLAP", "1") != "0"
-CLAP_PEAK = float(os.environ.get("JAVIS_CLAP_PEAK", "0.18"))    # 0~1 정규화 절대 피크 임계
-CLAP_RATIO = float(os.environ.get("JAVIS_CLAP_RATIO", "4.0"))  # 피크/배경 — 갑작스런 상승 정도
-CLAP_GAP_MIN = float(os.environ.get("JAVIS_CLAP_GAP_MIN", "0.08"))  # 두 박수 최소 간격(초)
-CLAP_GAP_MAX = float(os.environ.get("JAVIS_CLAP_GAP_MAX", "0.8"))   # 두 박수 최대 간격(초)
+CLAP_PEAK = float(
+    os.environ.get("JAVIS_CLAP_PEAK", "0.18")
+)  # 0~1 정규화 절대 피크 임계
+CLAP_RATIO = float(
+    os.environ.get("JAVIS_CLAP_RATIO", "4.0")
+)  # 피크/배경 — 갑작스런 상승 정도
+CLAP_GAP_MIN = float(
+    os.environ.get("JAVIS_CLAP_GAP_MIN", "0.08")
+)  # 두 박수 최소 간격(초)
+CLAP_GAP_MAX = float(
+    os.environ.get("JAVIS_CLAP_GAP_MAX", "0.8")
+)  # 두 박수 최대 간격(초)
 
 # 발화 종료 감지: 말한 뒤 이만큼(초) 인식이 안 자라면 끝난 걸로 본다.
 END_SILENCE = float(os.environ.get("JAVIS_END_SILENCE", "0.6"))

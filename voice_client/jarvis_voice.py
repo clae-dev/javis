@@ -369,7 +369,9 @@ class _LocalTTS:
             self._voice = win32com.client.Dispatch("SAPI.SpVoice")
             # 기본 음성이 영어면 한국어를 이상하게 읽는다. 한국어 음성이 있으면 그걸 쓴다.
             for token in self._voice.GetVoices():
-                if any(h in token.GetDescription().lower() for h in _KOREAN_VOICE_HINTS):
+                if any(
+                    h in token.GetDescription().lower() for h in _KOREAN_VOICE_HINTS
+                ):
                     self._voice.Voice = token
                     break
             self._ok = True

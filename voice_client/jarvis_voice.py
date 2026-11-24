@@ -293,7 +293,7 @@ def _is_wake(text: str) -> bool:
 _SENTENCE_END = "。.!?…\n"
 
 
-_CLAUSE_END = ",，、;:"   # 절 경계(쉼표 등) — 첫 덩어리를 일찍 끊을 때만 쓴다
+_CLAUSE_END = ",，、;:"  # 절 경계(쉼표 등) — 첫 덩어리를 일찍 끊을 때만 쓴다
 
 
 def _sentence_cut(buf: str) -> int:

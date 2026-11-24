@@ -165,6 +165,7 @@ def _resolve_device(hint: str, kind: str):
             return i
     return None
 
+
 MODEL_URL = "https://alphacephei.com/vosk/models/vosk-model-small-ko-0.22.zip"
 MODEL_DIR = Path(__file__).parent / "models"
 MODEL_PATH = MODEL_DIR / "vosk-model-small-ko-0.22"

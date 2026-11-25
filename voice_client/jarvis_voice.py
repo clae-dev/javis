@@ -534,10 +534,10 @@ class ClapDetector:
     BG_ALPHA = 0.15  # 배경 소음 EMA 갱신 속도(천천히 따라가게)
 
     def __init__(self) -> None:
-        self._first: float | None = None   # 첫 박수 시각(초)
-        self._mute_until = 0.0             # 이 시각 전까지는 새 박수로 안 침
-        self._bg = 0.02                    # 배경 rms 추정치
-        self._dbg_mute = 0.0               # 디버그 로그 도배 방지
+        self._first: float | None = None  # 첫 박수 시각(초)
+        self._mute_until = 0.0  # 이 시각 전까지는 새 박수로 안 침
+        self._bg = 0.02  # 배경 rms 추정치
+        self._dbg_mute = 0.0  # 디버그 로그 도배 방지
 
     def feed(self, pcm: bytes, now: float) -> bool:
         samples = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0

@@ -531,7 +531,7 @@ class ClapDetector:
 
     HOP = 256  # ~16ms. 한 블록 안의 가까운 두 박수도 잡기 위한 분석 단위
     REFRACTORY = 0.12  # 박수 1회의 잔향을 같은 박수로 또 세지 않게 하는 불응 시간(초)
-    BG_ALPHA = 0.15    # 배경 소음 EMA 갱신 속도(천천히 따라가게)
+    BG_ALPHA = 0.15  # 배경 소음 EMA 갱신 속도(천천히 따라가게)
 
     def __init__(self) -> None:
         self._first: float | None = None   # 첫 박수 시각(초)

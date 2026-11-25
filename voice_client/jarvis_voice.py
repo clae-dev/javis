@@ -490,7 +490,7 @@ def _envelope(audio, sr: int) -> list[list[float]]:
         # 넓은 대역일수록 값이 희석돼(고역은 대역폭이 저역의 20배다) 순수한 고음조차
         # 0에 가깝게 나온다. 에너지 비율로 내면 대역폭과 무관해지고, 거기에 전체 세기를
         # 곱하니 조용할 때는 모든 대역이 같이 가라앉는다.
-        power = spectrum ** 2
+        power = spectrum**2
         total = power.sum(axis=1) + 1e-9
         for low, high in _BANDS:
             sel = (freqs >= low) & (freqs < high)

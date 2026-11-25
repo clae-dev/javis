@@ -468,7 +468,7 @@ def _envelope(audio, sr: int) -> list[list[float]]:
     """오디오를 프레임별 [전체세기, 저역, 중역, 고역] 목록으로 요약한다. 0~1 범위."""
     try:
         data = np.asarray(audio, dtype=np.float32)
-        if data.ndim > 1:            # 스테레오면 모노로 접는다
+        if data.ndim > 1:  # 스테레오면 모노로 접는다
             data = data.mean(axis=1)
         step = max(1, int(sr * ENVELOPE_FRAME_MS / 1000))
         frames = min(len(data) // step, _ENVELOPE_MAX_FRAMES)

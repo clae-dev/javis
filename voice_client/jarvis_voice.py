@@ -942,7 +942,9 @@ class Jarvis:
                     break
                 # proactive 는 일부러 흘려보낸다. 능동 알림은 전용 리스너가 맡는다 —
                 # 여기서도 처리하면 같은 알림을 두 번 말하게 된다.
-            self._ws_used = time.time()  # 끝까지 정상으로 받았다 = 다음 턴에 재사용 가능
+            self._ws_used = (
+                time.time()
+            )  # 끝까지 정상으로 받았다 = 다음 턴에 재사용 가능
         except Exception:
             self._close_ws()  # 중간에 끊긴 연결은 상태가 어긋나 있다. 다음 턴에 새로 붙는다.
             raise

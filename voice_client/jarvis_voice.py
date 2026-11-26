@@ -558,8 +558,11 @@ class ClapDetector:
             if DEBUG and peak >= 0.08 and t >= self._dbg_mute:
                 self._dbg_mute = t + 0.08
                 ratio = peak / (self._bg + 1e-6)
-                print(f"  [소리] peak={peak:.2f} bg={self._bg:.3f} ratio={ratio:.1f}"
-                      f"{' ← 박수' if is_clap else ''}", flush=True)
+                print(
+                    f"  [소리] peak={peak:.2f} bg={self._bg:.3f} ratio={ratio:.1f}"
+                    f"{' ← 박수' if is_clap else ''}",
+                    flush=True,
+                )
             # 배경 추정은 항상 갱신 — 지속음은 배경이 따라 올라가 더는 안 잡힌다.
             self._bg = (1 - self.BG_ALPHA) * self._bg + self.BG_ALPHA * rms
 

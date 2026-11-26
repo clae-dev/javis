@@ -685,7 +685,9 @@ class Jarvis:
             while len(leftover) >= FRAME:
                 frame, leftover = leftover[:FRAME], leftover[FRAME:]
                 scores = self.oww.predict(frame)
-                score = max((v for k, v in scores.items() if "jarvis" in k.lower()), default=0.0)
+                score = max(
+                    (v for k, v in scores.items() if "jarvis" in k.lower()), default=0.0
+                )
                 if DEBUG and score > 0.3:
                     print(f"  [oww] {score:.2f}", flush=True)
                 if score >= OWW_THRESHOLD:

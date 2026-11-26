@@ -803,7 +803,9 @@ class Jarvis:
     # 다음 문장 합성이 현재 문장 재생과 겹쳐 돌기 때문에 문장 사이 끊김이 줄고,
     # 응답 전체를 받은 뒤에야 말을 시작하던 기존 방식보다 첫 소리까지가 훨씬 빠르다.
 
-    def _fetcher(self, text_q: "queue.Queue[str | None]", audio_q: "queue.Queue") -> None:
+    def _fetcher(
+        self, text_q: "queue.Queue[str | None]", audio_q: "queue.Queue"
+    ) -> None:
         first = True
         while True:
             text = text_q.get()

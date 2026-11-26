@@ -570,7 +570,10 @@ class ClapDetector:
                 continue
             self._mute_until = t + self.REFRACTORY
 
-            if self._first is not None and CLAP_GAP_MIN <= t - self._first <= CLAP_GAP_MAX:
+            if (
+                self._first is not None
+                and CLAP_GAP_MIN <= t - self._first <= CLAP_GAP_MAX
+            ):
                 self._first = None
                 return True   # 정해진 간격 안에 두 번째 박수 → 깨움
             self._first = t   # 첫 박수(또는 너무 늦은 두 번째를 새 첫 박수로)

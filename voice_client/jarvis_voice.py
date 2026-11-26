@@ -933,7 +933,7 @@ class Jarvis:
                     ws.send(json.dumps({"approved": self.confirm(msg.get("data", {}))}))
                     speak_q, player = self._start_player()  # 재개 후 토큰용 새 플레이어
                     speaking = False
-                    first_done = False   # 재개 후 답변도 첫 덩어리는 빨리
+                    first_done = False  # 재개 후 답변도 첫 덩어리는 빨리
                 elif kind == "done":
                     break
                 elif kind == "error":

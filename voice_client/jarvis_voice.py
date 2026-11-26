@@ -900,7 +900,7 @@ class Jarvis:
         reply = ""
         buf = ""
         speaking = False
-        first_done = False   # 첫 덩어리는 절 단위로 일찍, 이후는 문장 단위로
+        first_done = False  # 첫 덩어리는 절 단위로 일찍, 이후는 문장 단위로
         try:
             while True:
                 msg = json.loads(ws.recv())

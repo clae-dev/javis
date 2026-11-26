@@ -729,7 +729,9 @@ class Jarvis:
             return self._record_with_vad(max_seconds, initial_silence)
         return self._record_with_vosk(max_seconds, initial_silence)
 
-    def _record_with_vad(self, max_seconds: float, initial_silence: float) -> tuple[bytes, bool]:
+    def _record_with_vad(
+        self, max_seconds: float, initial_silence: float
+    ) -> tuple[bytes, bool]:
         self.vad.reset()
         self._flush()
         frames = bytearray()

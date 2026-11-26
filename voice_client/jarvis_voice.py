@@ -551,7 +551,7 @@ class ClapDetector:
 
             is_clap = (
                 peak >= CLAP_PEAK
-                and peak >= self._bg * CLAP_RATIO   # 배경 대비 급격한 상승
+                and peak >= self._bg * CLAP_RATIO  # 배경 대비 급격한 상승
                 and t >= self._mute_until
             )
             # 보정용: 어느 정도 큰 소리(임계 미달 포함)의 실제 레벨을 보여준다.

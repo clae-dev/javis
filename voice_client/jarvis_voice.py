@@ -716,7 +716,9 @@ class Jarvis:
             if text and _is_wake(text):
                 return
 
-    def record_utterance(self, max_seconds: float = 12.0, initial_silence: float = 6.0) -> tuple[bytes, bool]:
+    def record_utterance(
+        self, max_seconds: float = 12.0, initial_silence: float = 6.0
+    ) -> tuple[bytes, bool]:
         """말이 끝날 때까지 녹음. (오디오, 말했는지) 반환.
 
         목소리가 들리는지는 VAD 가 판정한다. 인식기(Vosk)에 맡기면 인식이 흔들릴 때

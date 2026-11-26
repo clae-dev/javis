@@ -777,7 +777,7 @@ class Jarvis:
                     break
             else:
                 part = json.loads(rec.PartialResult()).get("partial", "")
-                if part != last_part:   # 인식이 변하는 중 = 아직 말하는 중
+                if part != last_part:  # 인식이 변하는 중 = 아직 말하는 중
                     last_part = part
                     last_voice = now
                     if part:

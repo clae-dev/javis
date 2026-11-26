@@ -758,7 +758,9 @@ class Jarvis:
                 break
         return bytes(frames), spoke
 
-    def _record_with_vosk(self, max_seconds: float, initial_silence: float) -> tuple[bytes, bool]:
+    def _record_with_vosk(
+        self, max_seconds: float, initial_silence: float
+    ) -> tuple[bytes, bool]:
         """VAD 없이 돌던 예전 방식. 부분 인식이 더 안 자라면 끝난 걸로 본다."""
         rec = KaldiRecognizer(self.model, SAMPLE_RATE)
         self._flush()

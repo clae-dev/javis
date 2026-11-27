@@ -963,7 +963,22 @@ class Jarvis:
         if not spoke:
             return False
         ans = _norm(self.stt(pcm))
-        yes = any(w in ans for w in ["네", "응", "그래", "좋아", "해줘", "해", "승인", "오케", "ok", "yes", "맞아"])
+        yes = any(
+            w in ans
+            for w in [
+                "네",
+                "응",
+                "그래",
+                "좋아",
+                "해줘",
+                "해",
+                "승인",
+                "오케",
+                "ok",
+                "yes",
+                "맞아",
+            ]
+        )
         no = any(w in ans for w in ["아니", "취소", "하지마", "노", "no", "싫"])
         return yes and not no
 

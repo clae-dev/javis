@@ -1005,7 +1005,9 @@ class Jarvis:
         # 화면이 자기 시계로 따라 그리게 하면 왕복은 1회로 끝난다.
         envelope = _envelope(audio, sr)
         # 전송이 재생을 늦추면 안 된다 — 줄에 걸어 두고 바로 소리부터 낸다.
-        self._hud_q.put(("speaking", "", {"envelope": envelope, "frame_ms": ENVELOPE_FRAME_MS}))
+        self._hud_q.put(
+            ("speaking", "", {"envelope": envelope, "frame_ms": ENVELOPE_FRAME_MS})
+        )
 
         # 알림 스레드가 끼어들어 응답 위에 겹쳐 울리는 걸 막는다.
         with self._speak_lock:

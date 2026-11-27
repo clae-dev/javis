@@ -1182,7 +1182,11 @@ class Jarvis:
             # 첫 문장 목소리가 달라지는 건 눈치채기 어렵고 원인 찾기는 더 어렵다. 밝혀 둔다.
             print(
                 "첫 덩어리 합성: "
-                + ("로컬(빠름, 첫 문장만 목소리 다름)" if TTS_FIRST_LOCAL else "클라우드(목소리 일관)"),
+                + (
+                    "로컬(빠름, 첫 문장만 목소리 다름)"
+                    if TTS_FIRST_LOCAL
+                    else "클라우드(목소리 일관)"
+                ),
                 flush=True,
             )
             print(

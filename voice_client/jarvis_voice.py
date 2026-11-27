@@ -1171,7 +1171,11 @@ class Jarvis:
         with self.stream:
             self.prime_acks()  # 깨움 응답 미리 합성 (이후 깨움은 즉시 재생)
             wake_word = "헤이 자비스" if self.oww is not None else WAKE_WORDS[0]
-            wake_hint = f"'{wake_word}'라고 부르거나 박수 두 번" if CLAP_ENABLE else f"'{wake_word}'라고 불러보세요"
+            wake_hint = (
+                f"'{wake_word}'라고 부르거나 박수 두 번"
+                if CLAP_ENABLE
+                else f"'{wake_word}'라고 불러보세요"
+            )
             print(f"대기 중… {wake_hint}. (종료: Ctrl+C)", flush=True)
             if DRIVE_MODE:
                 print("운전 모드: 답변을 짧게 합니다.", flush=True)

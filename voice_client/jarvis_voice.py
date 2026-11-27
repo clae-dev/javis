@@ -1154,8 +1154,16 @@ class Jarvis:
 
     def run(self) -> None:
         try:
-            in_name = sd.query_devices(self.in_dev, "input")["name"] if self.in_dev is not None else sd.query_devices(kind="input")["name"]
-            out_name = sd.query_devices(self.out_dev, "output")["name"] if self.out_dev is not None else sd.query_devices(kind="output")["name"]
+            in_name = (
+                sd.query_devices(self.in_dev, "input")["name"]
+                if self.in_dev is not None
+                else sd.query_devices(kind="input")["name"]
+            )
+            out_name = (
+                sd.query_devices(self.out_dev, "output")["name"]
+                if self.out_dev is not None
+                else sd.query_devices(kind="output")["name"]
+            )
             print(f"입력 장치: {in_name}", flush=True)
             print(f"출력 장치: {out_name}", flush=True)
         except Exception as exc:

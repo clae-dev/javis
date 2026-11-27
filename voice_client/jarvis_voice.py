@@ -1034,7 +1034,9 @@ class Jarvis:
         로컬 합성기도 여기서 띄워, 첫 답변이 COM 초기화를 기다리지 않게 한다.
         """
         _start_local_tts()
-        self._ack_clips = [c for c in (self._tts_fetch(p) for p in WAKE_ACKS) if c is not None]
+        self._ack_clips = [
+            c for c in (self._tts_fetch(p) for p in WAKE_ACKS) if c is not None
+        ]
 
     def ack(self) -> None:
         """깨움 응답을 즉시 재생한다. 캐시가 비었으면(합성 실패) 조용히 넘어간다(beep로 충분)."""

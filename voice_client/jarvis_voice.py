@@ -956,7 +956,9 @@ class Jarvis:
 
     def confirm(self, data: dict) -> bool:
         actions = ", ".join(a.get("name", "") for a in data.get("actions", []))
-        self.say(f"{data.get('message', '이 작업을 실행할까요?')} {actions}. 네, 아니오로 답해줘.")
+        self.say(
+            f"{data.get('message', '이 작업을 실행할까요?')} {actions}. 네, 아니오로 답해줘."
+        )
         pcm, spoke = self.record_utterance(max_seconds=6, initial_silence=5)
         if not spoke:
             return False

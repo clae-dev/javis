@@ -1228,7 +1228,7 @@ class Jarvis:
                         self.hud("idle")
                         continue
                 follow_up = False  # 아래에서 답을 마쳤을 때만 다시 켠다
-                self._busy.set()   # 여기부터 답을 마칠 때까지 알림은 기다린다
+                self._busy.set()  # 여기부터 답을 마칠 때까지 알림은 기다린다
                 try:
                     text = self.stt(pcm)
                 except Exception as exc:

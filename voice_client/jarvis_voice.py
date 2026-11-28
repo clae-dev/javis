@@ -1244,7 +1244,9 @@ class Jarvis:
                 try:
                     reply = self.chat(text)  # 스트리밍 중에 말까지 끝낸다
                 except Exception as exc:
-                    reply = "백엔드에 연결할 수 없어. 자비스 서버가 켜져 있는지 확인해줘."
+                    reply = (
+                        "백엔드에 연결할 수 없어. 자비스 서버가 켜져 있는지 확인해줘."
+                    )
                     print("…백엔드 오류:", exc, flush=True)
                     self.say(reply)
                 print(f"자비스: {reply}", flush=True)

@@ -1190,7 +1190,8 @@ class Jarvis:
                 flush=True,
             )
             print(
-                "발화 종료 감지: " + ("VAD(Silero)" if self.vad is not None else "Vosk 부분 인식"),
+                "발화 종료 감지: "
+                + ("VAD(Silero)" if self.vad is not None else "Vosk 부분 인식"),
                 flush=True,
             )
             self.hud("idle")

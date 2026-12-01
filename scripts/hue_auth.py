@@ -17,7 +17,7 @@ import httpx
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app.config import settings  # noqa: E402
+from app.config import settings
 
 DISCOVERY_URL = "https://discovery.meethue.com"
 DEVICE_TYPE = "javis#server"

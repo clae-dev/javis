@@ -180,8 +180,7 @@ def ensure_model() -> str:
     with requests.get(MODEL_URL, stream=True, timeout=300) as r:
         r.raise_for_status()
         with open(zip_path, "wb") as f:
-            for chunk in r.iter_content(1 << 16):
-                f.write(chunk)
+            f.writelines(r.iter_content(1 << 16))
     with zipfile.ZipFile(zip_path) as z:
         z.extractall(MODEL_DIR)
     zip_path.unlink()

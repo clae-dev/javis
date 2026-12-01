@@ -295,7 +295,7 @@ class GestureEngine:
     def available() -> bool:
         """import 만 확인하면 안 된다 — mediapipe 1.0 은 설치돼 있어도 옛 API 가 없다."""
         try:
-            import mediapipe  # noqa: F401
+            import mediapipe
 
             _mediapipe_tasks()
         except Exception:
